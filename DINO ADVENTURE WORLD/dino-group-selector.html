@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>DINO GROUP CHALLENGE — Dino Adventure World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&family=Fredoka+One&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #ffd43b;
+    --gold-dark: #e69d00;
+    --green: #40c057;
+    --green-dark: #2b8a3e;
+    --orange: #ff7b00;
+    --orange-dark: #cc5200;
+    --blue: #228be6;
+    --blue-dark: #1864ab;
+    --red: #fa5252;
+    --red-dark: #c92a2a;
+    --purple: #9775fa;
+    --purple-dark: #5f3dc4;
+    --cream: #fffdf5;
+    --brown: #4a2c11;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    background-color: #2d5a27;
+    background-image: url('ASSETS/dino-tool-bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.03) 40%, rgba(15, 32, 12, 0.30) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ================= HEADER (UNOBSTRUCTED DEDICATED AREAS) ================= */
+  .top-header {
+    width: 100%;
+    flex-shrink: 0;
+    padding: clamp(6px, 0.85vh, 11px) clamp(10px, 1.4vw, 22px);
+    background: linear-gradient(180deg, rgba(26, 56, 22, 0.94) 0%, rgba(36, 76, 30, 0.86) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: clamp(3px, 0.45vh, 5px) solid #ffd43b;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 1.1vw, 16px);
+    flex-wrap: wrap;
+    z-index: 10;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 0.9vw, 14px);
+    flex: 0 0 auto;
+    max-width: 100%;
+    z-index: 2;
+  }
+
+  .world-logo {
+    height: clamp(36px, 5.4vh, 62px);
+    width: auto;
+    max-width: clamp(60px, 7.5vw, 130px);
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    flex-shrink: 0;
+  }
+
+  .title-badge {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.08;
+    flex-shrink: 0;
+  }
+
+  .main-title {
+    font-family: 'Fredoka One', 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(1.12rem, 1.8vw, 2.15rem);
+    letter-spacing: 0.9px;
+    color: #ffe066;
+    text-shadow:
+      0 3px 0 #8f4700,
+      0 5px 10px rgba(0, 0, 0, 0.55),
+      -1.5px -1.5px 0 #5c2d00,
+      1.5px -1.5px 0 #5c2d00,
+      -1.5px 1.5px 0 #5c2d00,
+      1.5px 1.5px 0 #5c2d00;
+    white-space: nowrap;
+  }
+
+  .sub-title {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(0.65rem, 0.84vw, 0.94rem);
+    font-weight: 700;
+    color: #b2f2bb;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .ctto-credit {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(0.6rem, 0.76vw, 0.86rem);
+    font-weight: 700;
+    color: #fff3bf;
+    letter-spacing: 0.25px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* Controls & Action Buttons Zone */
+  .header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(6px, 0.7vw, 11px);
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .settings-panel {
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 0.6vw, 9px);
+    background: rgba(255, 253, 245, 0.96);
+    padding: clamp(4px, 0.5vh, 6px) clamp(8px, 0.8vw, 12px);
+    border-radius: clamp(11px, 1.3vw, 15px);
+    border: 3px solid #f59f00;
+    box-shadow: 0 4px 0 #b36b00, 0 6px 12px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+  }
+
+  .control-unit {
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 0.45vw, 7px);
+  }
+
+  .control-label {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.66rem, 0.78vw, 0.94rem);
+    color: var(--brown);
+    white-space: nowrap;
+  }
+
+  .stepper-box {
+    display: flex;
+    align-items: center;
+    background: #fff3bf;
+    border: 2px solid #e67700;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+
+  .step-btn {
+    font-family: 'Londrina Solid', cursive, sans-serif;
+    font-size: clamp(0.95rem, 1.15vw, 1.3rem);
+    line-height: 1;
+    width: clamp(24px, 1.8vw, 33px);
+    height: clamp(25px, 3vh, 35px);
+    border: none;
+    background: #ffd43b;
+    color: #4a2c11;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s, transform 0.08s;
+  }
+
+  .step-btn:hover:not(:disabled) {
+    background: #fcc419;
+  }
+
+  .step-btn:active:not(:disabled) {
+    background: #f59f00;
+    transform: scale(0.94);
+  }
+
+  .step-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .num-input {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.88rem, 1.1vw, 1.24rem);
+    width: clamp(34px, 2.6vw, 50px);
+    height: clamp(25px, 3vh, 35px);
+    border: none;
+    border-left: 2px solid #e67700;
+    border-right: 2px solid #e67700;
+    background: #ffffff;
+    color: #2b1807;
+    text-align: center;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-appearance: textfield;
+  }
+
+  .num-input::-webkit-outer-spin-button,
+  .num-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .num-input:focus {
+    background: #fff9db;
+  }
+
+  .panel-divider {
+    width: 2px;
+    height: clamp(18px, 2.4vh, 28px);
+    background: #ffe066;
+  }
+
+  .avail-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #ebfbee;
+    border: 2px solid #40c057;
+    border-radius: 9px;
+    padding: clamp(2px, 0.35vh, 4px) clamp(6px, 0.6vw, 10px);
+    white-space: nowrap;
+  }
+
+  .avail-value {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.82rem, 0.98vw, 1.14rem);
+    color: #2b8a3e;
+  }
+
+  /* Header Action Buttons */
+  .action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(5px, 0.55vw, 9px);
+    flex-wrap: wrap;
+  }
+
+  .hdr-btn {
+    font-family: 'Londrina Solid', cursive, sans-serif;
+    font-size: clamp(0.8rem, 1vw, 1.22rem);
+    letter-spacing: 0.45px;
+    color: #ffffff;
+    border: 3px solid rgba(255,255,255,0.92);
+    border-radius: clamp(10px, 1.1vw, 15px);
+    padding: clamp(5px, 0.6vh, 9px) clamp(8px, 0.82vw, 14px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 0.35vw, 6px);
+    text-shadow: 0 2px 3px rgba(0,0,0,0.45);
+    transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .hdr-btn:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.07);
+  }
+
+  .hdr-btn:active:not(:disabled) {
+    transform: translateY(2px) scale(0.98);
+  }
+
+  .hdr-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-pick-first {
+    background: linear-gradient(180deg, #ff922b 0%, #f76707 100%);
+    box-shadow: 0 4px 0 #a63f00, 0 7px 14px rgba(0,0,0,0.28);
+  }
+
+  .btn-build-lineup {
+    background: linear-gradient(180deg, #51cf66 0%, #2f9e44 100%);
+    box-shadow: 0 4px 0 #1b652a, 0 7px 14px rgba(0,0,0,0.28);
+  }
+
+  .btn-mix-lineup {
+    background: linear-gradient(180deg, #9775fa 0%, #7048e8 100%);
+    box-shadow: 0 4px 0 #4c2889, 0 7px 14px rgba(0,0,0,0.28);
+  }
+
+  .btn-reset {
+    background: linear-gradient(180deg, #ff6b6b 0%, #e03131 100%);
+    box-shadow: 0 4px 0 #961a1a, 0 7px 14px rgba(0,0,0,0.28);
+  }
+
+  .btn-sound {
+    background: linear-gradient(180deg, #339af0 0%, #1c7ed6 100%);
+    box-shadow: 0 4px 0 #114b82, 0 7px 14px rgba(0,0,0,0.28);
+    min-width: clamp(74px, 5.6vw, 108px);
+  }
+
+  .btn-sound.muted {
+    background: linear-gradient(180deg, #868e96 0%, #495057 100%);
+    box-shadow: 0 4px 0 #2b3035, 0 7px 14px rgba(0,0,0,0.28);
+  }
+
+  /* ================= ANNOUNCEMENT BANNER ================= */
+  .status-banner-wrap {
+    flex-shrink: 0;
+    width: 100%;
+    padding: clamp(6px, 0.9vh, 12px) clamp(10px, 1.6vw, 24px) 0;
+    display: flex;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  .status-banner {
+    width: 100%;
+    max-width: 1320px;
+    background: linear-gradient(180deg, #fffdf5 0%, #fff3bf 100%);
+    border: clamp(3px, 0.4vh, 4px) solid #f59f00;
+    border-radius: clamp(14px, 1.6vw, 22px);
+    padding: clamp(5px, 0.75vh, 10px) clamp(14px, 1.8vw, 24px);
+    box-shadow: 0 4px 0 #b36b00, 0 8px 18px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .status-banner.winner-mode {
+    background: linear-gradient(180deg, #fff9db 0%, #ffe066 100%);
+    border-color: #ff6b00;
+    box-shadow: 0 4px 0 #b34700, 0 0 22px rgba(255, 212, 59, 0.75);
+    animation: bannerPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .status-banner.warning-mode {
+    background: linear-gradient(180deg, #fff5f5 0%, #ffe3e3 100%);
+    border-color: #fa5252;
+    box-shadow: 0 4px 0 #a61e1e, 0 8px 18px rgba(0, 0, 0, 0.28);
+    animation: bannerShake 0.38s ease;
+  }
+
+  @keyframes bannerPop {
+    0% { transform: scale(0.92); }
+    65% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes bannerShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .status-icon {
+    font-size: clamp(1.1rem, 1.7vw, 1.75rem);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .status-text {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.95rem, 1.55vw, 1.62rem);
+    color: #4a2c11;
+    letter-spacing: 0.3px;
+  }
+
+  .status-banner.winner-mode .status-text {
+    color: #b33c00;
+  }
+
+  .status-banner.warning-mode .status-text {
+    color: #c92a2a;
+  }
+
+  /* ================= MAIN WORKSPACE (GROUPS + OPTIONAL LINE-UP PANEL) ================= */
+  .main-stage {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: clamp(10px, 1.4vw, 20px);
+    padding: clamp(8px, 1.2vh, 16px) clamp(10px, 1.6vw, 24px) clamp(10px, 1.4vh, 20px);
+    overflow: hidden;
+  }
+
+  /* Group Boxes Grid Area */
+  .groups-area {
+    flex: 1 1 68%;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    gap: clamp(8px, 1.15vw, 16px);
+    align-content: stretch;
+    justify-content: stretch;
+    overflow: hidden;
+  }
+
+  /* Individual Group Box */
+  .group-card {
+    position: relative;
+    min-height: 0;
+    min-width: 0;
+    background: linear-gradient(180deg, #fffdf5 0%, #fff9db 100%);
+    border: clamp(4px, 0.45vw, 6px) solid var(--card-accent, #40c057);
+    border-radius: clamp(16px, 1.8vw, 26px);
+    box-shadow:
+      0 clamp(5px, 0.65vh, 8px) 0 var(--card-shadow, #2b8a3e),
+      0 10px 22px rgba(0, 0, 0, 0.32);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, filter 0.2s ease, opacity 0.2s ease;
+  }
+
+  /* Visual State 1: Currently Selecting (Roulette Spotlight) */
+  .group-card.is-highlighting {
+    transform: scale(1.035);
+    border-color: #ffd43b !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fff3bf 100%);
+    box-shadow:
+      0 6px 0 #e67700,
+      0 0 0 5px rgba(255, 224, 102, 0.85),
+      0 0 28px rgba(255, 212, 59, 0.95);
+    z-index: 4;
+  }
+
+  /* Visual State 2: Selected First / Current Winner */
+  .group-card.is-winner {
+    transform: scale(1.03);
+    border-color: #ff6b00 !important;
+    background: linear-gradient(180deg, #fffdf0 0%, #ffe8a1 100%);
+    box-shadow:
+      0 7px 0 #b34700,
+      0 0 0 5px #ffd43b,
+      0 0 32px rgba(255, 196, 0, 0.95);
+    z-index: 5;
+    animation: winnerPulse 1.1s ease-in-out infinite alternate;
+  }
+
+  @keyframes winnerPulse {
+    0%   { box-shadow: 0 7px 0 #b34700, 0 0 0 4px #ffd43b, 0 0 20px rgba(255, 196, 0, 0.75); }
+    100% { box-shadow: 0 7px 0 #b34700, 0 0 0 7px #ffe066, 0 0 38px rgba(255, 146, 43, 1); }
+  }
+
+  /* Visual State 3: Already Selected Earlier via PICK THE FIRST ROAR! */
+  .group-card.is-already-selected {
+    background: linear-gradient(180deg, #f1f3f5 0%, #e9ecef 100%);
+    border-color: #868e96;
+    box-shadow: 0 4px 0 #495057, 0 6px 14px rgba(0, 0, 0, 0.22);
+    opacity: 0.84;
+  }
+
+  .group-card.is-already-selected .group-card-header {
+    background: linear-gradient(180deg, #868e96 0%, #495057 100%);
+  }
+
+  .group-card.is-already-selected .group-mascot-img {
+    filter: grayscale(35%) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  }
+
+  /* Visual State 4: First in Generated Line-Up */
+  .group-card.is-lineup-first {
+    border-color: #ff6b00;
+    box-shadow:
+      0 7px 0 #b34700,
+      0 0 0 4px #ffd43b,
+      0 14px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  .group-card-header {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, var(--card-header-top, #51cf66) 0%, var(--card-accent, #2f9e44) 100%);
+    padding: clamp(5px, 0.75vh, 10px) clamp(10px, 1.2vw, 18px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .group-title {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: var(--card-title-font, clamp(1.05rem, 1.75vw, 1.85rem));
+    color: #ffffff;
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+  }
+
+  .group-header-tag {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.68rem, 0.92vw, 0.98rem);
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #4a2c11;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .group-card.is-winner .group-header-tag {
+    background: #ffd43b;
+    color: #5c2d00;
+  }
+
+  .group-card.is-already-selected .group-header-tag {
+    background: #dee2e6;
+    color: #343a40;
+  }
+
+  .group-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 1vw, 14px);
+    padding: clamp(8px, 1.1vh, 14px) clamp(10px, 1.2vw, 18px);
+    overflow: hidden;
+  }
+
+  .group-mascot-box {
+    flex-shrink: 0;
+    height: 100%;
+    max-width: 44%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .group-mascot-img {
+    height: var(--mascot-h, clamp(68px, 14vh, 155px));
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .group-card.is-winner .group-mascot-img,
+  .group-card.is-highlighting .group-mascot-img {
+    transform: scale(1.08) rotate(-3deg);
+  }
+
+  .group-status-panel {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(3px, 0.5vh, 7px);
+    padding: 4px;
+  }
+
+  .state-pill {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: var(--state-font, clamp(0.85rem, 1.25vw, 1.3rem));
+    padding: clamp(4px, 0.65vh, 8px) clamp(10px, 1.2vw, 18px);
+    border-radius: 14px;
+    line-height: 1.2;
+  }
+
+  .state-pill.waiting {
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px dashed var(--card-accent, #40c057);
+    color: #5c370f;
+  }
+
+  .state-pill.selecting {
+    background: #ffd43b;
+    border: 2px solid #e67700;
+    color: #4a2c11;
+  }
+
+  .state-pill.winner {
+    background: linear-gradient(180deg, #ff922b 0%, #f76707 100%);
+    border: 3px solid #ffffff;
+    color: #ffffff;
+    box-shadow: 0 4px 0 #9c3d00;
+    font-size: var(--winner-font, clamp(0.95rem, 1.45vw, 1.55rem));
+  }
+
+  .state-pill.already-picked {
+    background: #ced4da;
+    border: 2px solid #868e96;
+    color: #343a40;
+  }
+
+  .order-rank-number {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: var(--rank-font, clamp(1.45rem, 2.6vw, 2.75rem));
+    line-height: 1;
+    color: var(--card-shadow, #2b8a3e);
+    background: #ffffff;
+    border: 3px solid var(--card-accent, #40c057);
+    border-radius: 16px;
+    padding: clamp(4px, 0.65vh, 9px) clamp(12px, 1.4vw, 20px);
+    box-shadow: 0 4px 0 var(--card-shadow, #2b8a3e);
+  }
+
+  .group-card.is-lineup-first .order-rank-number {
+    background: linear-gradient(180deg, #ffd43b 0%, #fcc419 100%);
+    border-color: #f76707;
+    color: #5c2d00;
+    box-shadow: 0 4px 0 #b34700;
+  }
+
+  .order-rank-caption {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.72rem, 0.95vw, 1.02rem);
+    color: #5c370f;
+  }
+
+  /* ================= INTEGRATED PERFORMANCE ORDER SIDEBAR ================= */
+  .lineup-sidebar {
+    flex: 0 0 clamp(250px, 27vw, 370px);
+    min-height: 0;
+    background: linear-gradient(180deg, #ff922b 0%, #f76707 52%, #d9480f 100%);
+    border: clamp(4px, 0.5vw, 6px) solid #ffe066;
+    border-radius: clamp(18px, 2vw, 28px);
+    padding: clamp(8px, 1.1vh, 13px);
+    box-shadow:
+      0 clamp(6px, 0.8vh, 10px) 0 #8f3200,
+      0 14px 28px rgba(0, 0, 0, 0.42);
+    display: flex;
+    flex-direction: column;
+    animation: sidebarSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .lineup-sidebar.hidden {
+    display: none;
+  }
+
+  @keyframes sidebarSlideIn {
+    0%   { opacity: 0; transform: translateX(24px) scale(0.95); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  .lineup-inner {
+    flex: 1;
+    min-height: 0;
+    background: radial-gradient(circle at center, #ffffff 0%, #fff9db 72%, #ffec99 100%);
+    border: 4px solid #40c057;
+    border-radius: clamp(13px, 1.5vw, 20px);
+    padding: clamp(8px, 1.1vh, 14px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 0.85vh, 10px);
+    overflow: hidden;
+  }
+
+  .lineup-header {
+    flex-shrink: 0;
+    text-align: center;
+    background: linear-gradient(180deg, #51cf66 0%, #2f9e44 100%);
+    color: #ffffff;
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.95rem, 1.35vw, 1.42rem);
+    padding: clamp(5px, 0.7vh, 8px) 10px;
+    border-radius: 12px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 3px 0 #1b652a;
+    text-shadow: 0 2px 3px rgba(0,0,0,0.4);
+  }
+
+  .lineup-list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: clamp(4px, 0.6vh, 8px);
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .lineup-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ffffff;
+    border: 3px solid #51cf66;
+    border-radius: 12px;
+    padding: clamp(4px, 0.65vh, 8px) clamp(9px, 1vw, 14px);
+    box-shadow: 0 3px 0 #2f9e44;
+    opacity: 0;
+    transform: translateX(16px);
+    animation: rowReveal 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes rowReveal {
+    0%   { opacity: 0; transform: translateX(18px) scale(0.94); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  .lineup-row.is-first-row {
+    background: linear-gradient(180deg, #fff9db 0%, #ffe066 100%);
+    border-color: #f76707;
+    box-shadow: 0 4px 0 #b34700, 0 0 12px rgba(255, 196, 0, 0.55);
+  }
+
+  .lineup-pos {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.88rem, 1.25vw, 1.32rem);
+    color: #2b8a3e;
+    min-width: 44px;
+  }
+
+  .lineup-row.is-first-row .lineup-pos {
+    color: #c92a2a;
+  }
+
+  .lineup-group-name {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.92rem, 1.3vw, 1.38rem);
+    color: #4a2c11;
+    flex: 1;
+    text-align: left;
+  }
+
+  .lineup-first-crown {
+    font-size: clamp(0.95rem, 1.3vw, 1.35rem);
+    line-height: 1;
+  }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 120;
+  }
+
+  /* ================= RESPONSIVE ADAPTATIONS ================= */
+  @media (max-width: 1480px) {
+    .top-header {
+      flex-direction: column;
+      align-items: stretch;
+      padding: clamp(5px, 0.75vh, 9px) clamp(10px, 1.4vw, 20px);
+      gap: clamp(4px, 0.65vh, 8px);
+    }
+    .brand-area {
+      justify-content: center;
+    }
+    .world-logo {
+      height: clamp(32px, 4.4vh, 48px);
+    }
+    .header-controls {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(5px, 0.65vw, 9px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .main-stage {
+      flex-direction: column;
+    }
+    .lineup-sidebar {
+      flex: 0 0 auto;
+      max-height: 29vh;
+    }
+    .lineup-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .lineup-row {
+      flex: 0 1 auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hdr-btn {
+      padding: 4px 7px;
+      font-size: 0.76rem;
+    }
+    .main-title {
+      font-size: 1.02rem;
+    }
+    .sub-title, .ctto-credit {
+      font-size: 0.56rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <!-- Dedicated Brand / Title / Subtitle / CTTO Area -->
+    <div class="brand-area">
+      <img src="ASSETS/dino-world-logo.png" alt="Dino Adventure World" class="world-logo" onerror="this.style.display='none'" />
+      <div class="title-badge">
+        <h1 class="main-title">DINO GROUP CHALLENGE</h1>
+        <span class="sub-title">Who Will Roar First? Let the Dino Decide!</span>
+        <span class="ctto-credit">CTTO: Made by Teacher Mikee "F.E.T"</span>
+      </div>
+    </div>
+
+    <!-- Separate Group Settings & Action Buttons Area -->
+    <div class="header-controls">
+      <!-- Group Count Setting -->
+      <div class="settings-panel" aria-label="Group Challenge Settings">
+        <div class="control-unit">
+          <span class="control-label">NUMBER OF GROUPS</span>
+          <div class="stepper-box">
+            <button type="button" class="step-btn" id="groupsDecBtn" aria-label="Decrease number of groups">–</button>
+            <input type="number" id="numGroupsInput" class="num-input" value="4" min="1" step="1" inputmode="numeric" aria-label="Number of groups" />
+            <button type="button" class="step-btn" id="groupsIncBtn" aria-label="Increase number of groups">+</button>
+          </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="avail-badge" aria-live="polite">
+          <span class="control-label">READY:</span>
+          <span class="avail-value" id="availableCountDisplay">4 / 4</span>
+        </div>
+      </div>
+
+      <!-- Main Action Buttons -->
+      <div class="action-buttons">
+        <button type="button" class="hdr-btn btn-pick-first" id="pickFirstBtn">
+          <span>🦖</span>
+          <span>PICK THE FIRST ROAR!</span>
+        </button>
+
+        <button type="button" class="hdr-btn btn-build-lineup" id="buildLineupBtn">
+          <span>📋</span>
+          <span>BUILD THE DINO LINE-UP!</span>
+        </button>
+
+        <button type="button" class="hdr-btn btn-mix-lineup" id="mixLineupBtn">
+          <span>🔀</span>
+          <span>MIX UP THE DINO LINE-UP!</span>
+        </button>
+
+        <button type="button" class="hdr-btn btn-reset" id="resetBtn">
+          <span>🔄</span>
+          <span>START FRESH!</span>
+        </button>
+
+        <button type="button" class="hdr-btn btn-sound" id="soundToggleBtn" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">SOUND ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANNOUNCEMENT BANNER -->
+  <div class="status-banner-wrap">
+    <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+      <span class="status-icon" id="statusIcon">🦕</span>
+      <span class="status-text" id="statusText">Choose PICK THE FIRST ROAR! or BUILD THE DINO LINE-UP! to begin!</span>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-stage">
+    <!-- Group Display Boxes -->
+    <section class="groups-area" id="groupsArea" aria-label="Dino Groups"></section>
+
+    <!-- Generated Performance Order Panel -->
+    <aside class="lineup-sidebar hidden" id="lineupSidebar" aria-label="Performance Line-Up">
+      <div class="lineup-inner">
+        <div class="lineup-header">🏆 DINO PERFORMANCE ORDER</div>
+        <div class="lineup-list" id="lineupList"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== CONSTANTS & THEME PALETTES ==================== */
+  const DINO_MASCOTS = [
+    'ASSETS/dino-mascot1.png',
+    'ASSETS/dino-mascot2.png',
+    'ASSETS/dino-mascot3.png',
+    'ASSETS/dino-mascot4.png'
+  ];
+
+  const GROUP_THEMES = [
+    { headerTop: '#51cf66', accent: '#2f9e44', shadow: '#1b652a' }, // Dino Green
+    { headerTop: '#ff922b', accent: '#f76707', shadow: '#a63f00' }, // Lava Orange
+    { headerTop: '#339af0', accent: '#1c7ed6', shadow: '#114b82' }, // Sky Blue
+    { headerTop: '#fcc419', accent: '#f59f00', shadow: '#9c6200' }, // Amber Gold
+    { headerTop: '#ff6b6b', accent: '#e03131', shadow: '#8f1919' }, // Volcano Red
+    { headerTop: '#9775fa', accent: '#7048e8', shadow: '#44248c' }  // Jungle Purple
+  ];
+
+  /* ==================== SHARED HUB SYNC (OPTIONAL IF PRESENT) ==================== */
+  function detectInitialGroupCount() {
+    try {
+      const hubKeys = ['dinoGroupCount', 'dino_group_count', 'dinoAdventureGroups'];
+      for (const key of hubKeys) {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsedNum = parseInt(raw, 10);
+          if (!isNaN(parsedNum) && parsedNum >= 1 && parsedNum <= 50) {
+            return parsedNum;
+          }
+          try {
+            const parsedObj = JSON.parse(raw);
+            if (Array.isArray(parsedObj) && parsedObj.length >= 1) {
+              return parsedObj.length;
+            }
+          } catch (_) {}
+        }
+      }
+    } catch (_) {}
+    return 4;
+  }
+
+  /* ==================== APPLICATION STATE ==================== */
+  let numGroups = detectInitialGroupCount();
+  let groupMascots = []; // Mascot image path per group index (0 .. numGroups - 1)
+  let selectedFirstHistory = new Set(); // Group numbers (1..numGroups) already chosen via PICK THE FIRST ROAR!
+  let currentWinnerGroup = null; // Latest group chosen via PICK THE FIRST ROAR!
+  let highlightingGroup = null; // Group currently illuminated during suspense animation
+  let generatedOrder = null; // Array of group numbers in 1st .. Nth performance order, or null
+  let isAnimating = false;
+  let selectionTimerId = null;
+  let soundEnabled = true;
+
+  /* ==================== DOM REFERENCES ==================== */
+  const numGroupsInput = document.getElementById('numGroupsInput');
+  const groupsDecBtn = document.getElementById('groupsDecBtn');
+  const groupsIncBtn = document.getElementById('groupsIncBtn');
+  const availableCountDisplay = document.getElementById('availableCountDisplay');
+
+  const pickFirstBtn = document.getElementById('pickFirstBtn');
+  const buildLineupBtn = document.getElementById('buildLineupBtn');
+  const mixLineupBtn = document.getElementById('mixLineupBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  const soundToggleBtn = document.getElementById('soundToggleBtn');
+  const soundIcon = document.getElementById('soundIcon');
+  const soundLabel = document.getElementById('soundLabel');
+
+  const statusBanner = document.getElementById('statusBanner');
+  const statusIcon = document.getElementById('statusIcon');
+  const statusText = document.getElementById('statusText');
+
+  const groupsArea = document.getElementById('groupsArea');
+  const lineupSidebar = document.getElementById('lineupSidebar');
+  const lineupList = document.getElementById('lineupList');
+
+  /* ==================== WEB AUDIO API SFX ENGINE ==================== */
+  let audioCtx = null;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playTone(freq, type, duration, startTimeOffset = 0, gainVal = 0.16, slideToFreq = null) {
+    if (!soundEnabled) return;
+    ensureAudioContext();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime + startTimeOffset;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideToFreq !== null) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideToFreq), now + duration);
+    }
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  const SFX = {
+    click() {
+      playTone(520, 'triangle', 0.085, 0, 0.14, 680);
+    },
+    tick(stepIndex = 0) {
+      const pitch = 380 + (stepIndex % 6) * 45;
+      playTone(pitch, 'triangle', 0.065, 0, 0.14, pitch * 1.15);
+    },
+    winRoar() {
+      // Dino stomp + triumphant brass-like fanfare
+      playTone(125, 'sawtooth', 0.22, 0, 0.2, 68);
+      const notes = [392.0, 493.88, 587.33, 783.99, 987.77];
+      notes.forEach((f, i) => {
+        playTone(f, 'triangle', 0.24, 0.07 + i * 0.08, 0.2);
+      });
+    },
+    buildOrder(count) {
+      playTone(140, 'sawtooth', 0.16, 0, 0.16, 85);
+      const chord = [440, 554.37, 659.25, 880];
+      chord.forEach((f, i) => {
+        playTone(f, 'triangle', 0.2, 0.05 + i * 0.07, 0.18);
+      });
+      const steps = Math.min(count, 8);
+      for (let i = 0; i < steps; i++) {
+        playTone(560 + i * 50, 'sine', 0.1, 0.14 + i * 0.06, 0.12, 720 + i * 50);
+      }
+    },
+    shuffleOrder() {
+      const swirl = [523.25, 659.25, 587.33, 783.99, 659.25, 880];
+      swirl.forEach((f, i) => {
+        playTone(f, 'triangle', 0.09, i * 0.055, 0.16, f * 1.1);
+      });
+    },
+    reset() {
+      const notes = [659, 587, 523, 440, 392];
+      notes.forEach((f, i) => {
+        playTone(f, 'sine', 0.09, i * 0.055, 0.14, f * 0.92);
+      });
+    },
+    warn() {
+      playTone(260, 'sawtooth', 0.14, 0, 0.13, 210);
+    }
+  };
+
+  /* ==================== CONFETTI CELEBRATION ==================== */
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const cCtx = confettiCanvas.getContext('2d');
+  let confettiParticles = [];
+  let confettiAnimId = null;
+
+  function resizeConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeConfetti);
+  resizeConfetti();
+
+  function launchConfetti(count = 80) {
+    const colors = ['#ffd43b', '#ff6b6b', '#51cf66', '#339af0', '#ff922b', '#9775fa'];
+    confettiParticles = [];
+    for (let i = 0; i < count; i++) {
+      confettiParticles.push({
+        x: window.innerWidth * (0.18 + Math.random() * 0.64),
+        y: window.innerHeight * 0.36,
+        vx: (Math.random() - 0.5) * 16,
+        vy: -Math.random() * 14 - 3,
+        size: Math.random() * 9 + 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 12,
+        gravity: 0.34 + Math.random() * 0.14,
+        alpha: 1
+      });
+    }
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    animateConfetti();
+  }
+
+  function animateConfetti() {
+    cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    let alive = false;
+    for (const p of confettiParticles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.rotation += p.vRot;
+      if (p.y > confettiCanvas.height + 24) p.alpha = 0;
+      if (p.alpha > 0) {
+        alive = true;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      }
+    }
+    if (alive) {
+      confettiAnimId = requestAnimationFrame(animateConfetti);
+    } else {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+  }
+
+  /* ==================== HELPERS ==================== */
+  function fisherYatesShuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function formatOrdinal(n) {
+    const mod100 = n % 100;
+    if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+    switch (n % 10) {
+      case 1: return `${n}st`;
+      case 2: return `${n}nd`;
+      case 3: return `${n}rd`;
+      default: return `${n}th`;
+    }
+  }
+
+  function assignRandomMascots(count) {
+    let bag = fisherYatesShuffle(DINO_MASCOTS);
+    const assigned = [];
+    for (let i = 0; i < count; i++) {
+      if (bag.length === 0) {
+        bag = fisherYatesShuffle(DINO_MASCOTS);
+      }
+      assigned.push(bag.pop());
+    }
+    return assigned;
+  }
+
+  function setBanner(text, icon = '🦕', mode = 'default') {
+    statusIcon.textContent = icon;
+    statusText.textContent = text;
+    statusBanner.classList.remove('winner-mode', 'warning-mode');
+    if (mode === 'winner') {
+      void statusBanner.offsetWidth;
+      statusBanner.classList.add('winner-mode');
+    } else if (mode === 'warning') {
+      void statusBanner.offsetWidth;
+      statusBanner.classList.add('warning-mode');
+    }
+  }
+
+  function sanitizePositiveInt(raw, fallback, minVal = 1, maxVal = 40) {
+    const cleaned = String(raw).replace(/[^0-9]/g, '');
+    if (!cleaned) return fallback;
+    const parsed = parseInt(cleaned, 10);
+    if (isNaN(parsed) || parsed < minVal) return minVal;
+    return Math.min(parsed, maxVal);
+  }
+
+  function syncControlsUI() {
+    const remaining = numGroups - selectedFirstHistory.size;
+    numGroupsInput.value = numGroups;
+    availableCountDisplay.textContent = `${remaining} / ${numGroups}`;
+
+    groupsDecBtn.disabled = isAnimating || numGroups <= 1;
+    groupsIncBtn.disabled = isAnimating || numGroups >= 40;
+    numGroupsInput.disabled = isAnimating;
+
+    pickFirstBtn.disabled = isAnimating || remaining === 0;
+    buildLineupBtn.disabled = isAnimating;
+    mixLineupBtn.disabled = isAnimating;
+    resetBtn.disabled = isAnimating;
+  }
+
+  /* ==================== RESET & GROUP COUNT UPDATES ==================== */
+  function clearSelectionState(reassignMascots = false) {
+    if (selectionTimerId) {
+      clearTimeout(selectionTimerId);
+      selectionTimerId = null;
+    }
+    isAnimating = false;
+    selectedFirstHistory.clear();
+    currentWinnerGroup = null;
+    highlightingGroup = null;
+    generatedOrder = null;
+
+    if (reassignMascots || groupMascots.length !== numGroups) {
+      groupMascots = assignRandomMascots(numGroups);
+    }
+
+    lineupSidebar.classList.add('hidden');
+    lineupList.innerHTML = '';
+    syncControlsUI();
+    renderGroupBoxes();
+  }
+
+  function updateGroupCount(newCount) {
+    if (isAnimating) return;
+    const valid = sanitizePositiveInt(newCount, numGroups, 1, 40);
+    numGroups = valid;
+    try {
+      localStorage.setItem('dinoGroupCount', String(numGroups));
+    } catch (_) {}
+    clearSelectionState(true);
+    setBanner(`Ready with ${numGroups} ${numGroups === 1 ? 'group' : 'groups'}! Tap PICK THE FIRST ROAR! or BUILD THE DINO LINE-UP!`, '🦖', 'default');
+  }
+
+  groupsDecBtn.addEventListener('click', () => {
+    if (isAnimating || numGroups <= 1) return;
+    SFX.click();
+    updateGroupCount(numGroups - 1);
+  });
+
+  groupsIncBtn.addEventListener('click', () => {
+    if (isAnimating || numGroups >= 40) return;
+    SFX.click();
+    updateGroupCount(numGroups + 1);
+  });
+
+  numGroupsInput.addEventListener('input', () => {
+    numGroupsInput.value = numGroupsInput.value.replace(/[^0-9]/g, '');
+  });
+
+  numGroupsInput.addEventListener('change', () => {
+    updateGroupCount(numGroupsInput.value);
+  });
+
+  numGroupsInput.addEventListener('blur', () => {
+    updateGroupCount(numGroupsInput.value);
+  });
+
+  numGroupsInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') numGroupsInput.blur();
+  });
+
+  /* ==================== ACTION A: PICK THE FIRST ROAR! ==================== */
+  function handlePickFirstRoar() {
+    if (isAnimating) return;
+
+    const availableGroups = [];
+    for (let g = 1; g <= numGroups; g++) {
+      if (!selectedFirstHistory.has(g)) {
+        availableGroups.push(g);
+      }
+    }
+
+    if (availableGroups.length === 0) {
+      SFX.warn();
+      setBanner('All groups have already roared! Tap START FRESH! to reset.', '🦖', 'warning');
+      return;
+    }
+
+    // Clear complete line-up mode if switching to single-group selection
+    if (generatedOrder) {
+      generatedOrder = null;
+      lineupSidebar.classList.add('hidden');
+      lineupList.innerHTML = '';
+    }
+
+    const chosenGroup = availableGroups[Math.floor(Math.random() * availableGroups.length)];
+
+    // If only 1 available group remains, select it directly with a snappy celebration
+    if (availableGroups.length === 1) {
+      selectedFirstHistory.add(chosenGroup);
+      currentWinnerGroup = chosenGroup;
+      highlightingGroup = null;
+      syncControlsUI();
+      renderGroupBoxes();
+      SFX.winRoar();
+      launchConfetti(80);
+      setBanner(`GROUP ${chosenGroup}, YOU'RE UP FIRST!`, '🦖', 'winner');
+      return;
+    }
+
+    // Suspenseful slowing-down highlight jumps across available groups
+    isAnimating = true;
+    currentWinnerGroup = null;
+    syncControlsUI();
+    setBanner('Listening for the loudest Dino roar...', '🥁', 'default');
+
+    const totalSteps = Math.max(14, Math.min(24, availableGroups.length * 4 + 6));
+    let step = 0;
+    let lastHighlighted = null;
+
+    function runStep() {
+      step++;
+      if (step < totalSteps) {
+        let candidate;
+        if (availableGroups.length > 1) {
+          do {
+            candidate = availableGroups[Math.floor(Math.random() * availableGroups.length)];
+          } while (candidate === lastHighlighted);
+        } else {
+          candidate = availableGroups[0];
+        }
+        lastHighlighted = candidate;
+        highlightingGroup = candidate;
+        renderGroupBoxes();
+        SFX.tick(step);
+
+        // Gradually slow down intervals for suspense
+        const progress = step / totalSteps;
+        const delay = Math.round(55 + Math.pow(progress, 2.3) * 290);
+        selectionTimerId = setTimeout(runStep, delay);
+      } else {
+        // Land on winning group
+        highlightingGroup = null;
+        selectedFirstHistory.add(chosenGroup);
+        currentWinnerGroup = chosenGroup;
+        isAnimating = false;
+        selectionTimerId = null;
+
+        syncControlsUI();
+        renderGroupBoxes();
+        SFX.winRoar();
+        launchConfetti(85);
+        setBanner(`GROUP ${chosenGroup}, YOU'RE UP FIRST!`, '🦖', 'winner');
+      }
+    }
+
+    runStep();
+  }
+
+  pickFirstBtn.addEventListener('click', handlePickFirstRoar);
+
+  /* ==================== ACTION B: BUILD THE DINO LINE-UP! ==================== */
+  function handleBuildDinoLineup() {
+    if (isAnimating) return;
+
+    // Clear single-pick state so all groups participate in the full line-up
+    selectedFirstHistory.clear();
+    currentWinnerGroup = null;
+    highlightingGroup = null;
+    groupMascots = assignRandomMascots(numGroups);
+
+    const allGroups = Array.from({ length: numGroups }, (_, idx) => idx + 1);
+    generatedOrder = fisherYatesShuffle(allGroups);
+
+    syncControlsUI();
+    renderGroupBoxes();
+    renderLineupSidebar(true);
+    SFX.buildOrder(numGroups);
+    launchConfetti(80);
+    setBanner(`DINO LINE-UP READY! GROUP ${generatedOrder[0]} GOES 1ST!`, '🏆', 'winner');
+  }
+
+  buildLineupBtn.addEventListener('click', handleBuildDinoLineup);
+
+  /* ==================== ACTION C: MIX UP THE DINO LINE-UP! ==================== */
+  function handleMixUpLineup() {
+    if (isAnimating) return;
+
+    if (!generatedOrder || generatedOrder.length !== numGroups) {
+      SFX.warn();
+      setBanner('Please tap BUILD THE DINO LINE-UP! first to generate a group order!', '⚠️', 'warning');
+      return;
+    }
+
+    if (generatedOrder.length === 1) {
+      SFX.click();
+      setBanner('GROUP 1 is the only team — ready to roar 1st!', '🦖', 'winner');
+      return;
+    }
+
+    // Shuffle existing order into a guaranteed different sequence
+    const previousKey = generatedOrder.join(',');
+    let shuffled = generatedOrder.slice();
+    for (let attempt = 0; attempt < 15; attempt++) {
+      shuffled = fisherYatesShuffle(generatedOrder);
+      if (shuffled.join(',') !== previousKey) break;
+    }
+
+    generatedOrder = shuffled;
+    renderGroupBoxes();
+    renderLineupSidebar(true);
+    SFX.shuffleOrder();
+    launchConfetti(55);
+    setBanner(`LINE-UP MIXED UP! NOW GROUP ${generatedOrder[0]} GOES 1ST!`, '🔀', 'winner');
+  }
+
+  mixLineupBtn.addEventListener('click', handleMixUpLineup);
+
+  /* ==================== ACTION D: START FRESH! (RESET) ==================== */
+  function handleStartFresh() {
+    if (isAnimating) return;
+    SFX.reset();
+    clearSelectionState(true);
+    setBanner('All cleared! Choose PICK THE FIRST ROAR! or BUILD THE DINO LINE-UP!', '🦕', 'default');
+  }
+
+  resetBtn.addEventListener('click', handleStartFresh);
+
+  /* ==================== RESPONSIVE GRID & RENDERING ==================== */
+  function computeGridDimensions(count, hasSidebar) {
+    const isNarrow = window.innerWidth < 760;
+    if (count === 1) return { cols: 1, rows: 1 };
+    if (count === 2) return isNarrow ? { cols: 1, rows: 2 } : { cols: 2, rows: 1 };
+    if (count === 3) return isNarrow ? { cols: 1, rows: 3 } : { cols: 3, rows: 1 };
+    if (count === 4) return { cols: 2, rows: 2 };
+    if (count <= 6) return (isNarrow || hasSidebar && window.innerWidth < 1100) ? { cols: 2, rows: Math.ceil(count / 2) } : { cols: 3, rows: 2 };
+    if (count <= 8) return (isNarrow || hasSidebar && window.innerWidth < 1180) ? { cols: 2, rows: Math.ceil(count / 2) } : { cols: 4, rows: 2 };
+    if (count <= 9) return { cols: 3, rows: 3 };
+    if (count <= 12) return isNarrow ? { cols: 3, rows: Math.ceil(count / 3) } : { cols: 4, rows: 3 };
+    const ratio = (window.innerWidth * (hasSidebar ? 0.68 : 0.95)) / Math.max(1, window.innerHeight * 0.72);
+    const cols = Math.max(2, Math.min(Math.ceil(Math.sqrt(count * ratio)), 6));
+    const rows = Math.ceil(count / cols);
+    return { cols, rows };
+  }
+
+  function renderGroupBoxes() {
+    const hasSidebar = Boolean(generatedOrder && generatedOrder.length > 0);
+    const { cols, rows } = computeGridDimensions(numGroups, hasSidebar);
+
+    const areaRect = groupsArea.getBoundingClientRect();
+    const availW = Math.max(260, areaRect.width - 16);
+    const availH = Math.max(200, areaRect.height - 16);
+    const cardW = availW / cols;
+    const cardH = availH / rows;
+    const innerH = Math.max(36, cardH - 48);
+
+    const mascotH = Math.max(40, Math.min(Math.floor(innerH * 0.84), Math.floor(cardW * 0.36), 160));
+    const titleFont = Math.max(15, Math.min(Math.floor(cardW * 0.095), 29));
+    const rankFont = Math.max(20, Math.min(Math.floor(innerH * 0.34), 46));
+    const stateFont = Math.max(12, Math.min(Math.floor(cardW * 0.062), 21));
+    const winnerFont = Math.max(14, Math.min(Math.floor(cardW * 0.072), 25));
+
+    // Build lookup map of groupNumber -> 1-based performance rank if generatedOrder exists
+    const orderPositionMap = new Map();
+    if (generatedOrder) {
+      generatedOrder.forEach((grpNum, idx) => {
+        orderPositionMap.set(grpNum, idx + 1);
+      });
+    }
+
+    groupsArea.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+    groupsArea.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
+    groupsArea.innerHTML = '';
+
+    for (let g = 1; g <= numGroups; g++) {
+      const theme = GROUP_THEMES[(g - 1) % GROUP_THEMES.length];
+      const mascotSrc = groupMascots[g - 1] || DINO_MASCOTS[(g - 1) % DINO_MASCOTS.length];
+
+      const isHighlighting = highlightingGroup === g;
+      const isWinner = currentWinnerGroup === g;
+      const isAlreadySelected = !isWinner && selectedFirstHistory.has(g);
+      const lineupRank = orderPositionMap.get(g) || null;
+      const isLineupFirst = lineupRank === 1;
+
+      const card = document.createElement('article');
+      card.className = 'group-card';
+      if (isHighlighting) card.classList.add('is-highlighting');
+      if (isWinner) card.classList.add('is-winner');
+      if (isAlreadySelected) card.classList.add('is-already-selected');
+      if (isLineupFirst) card.classList.add('is-lineup-first');
+
+      card.style.setProperty('--card-header-top', theme.headerTop);
+      card.style.setProperty('--card-accent', theme.accent);
+      card.style.setProperty('--card-shadow', theme.shadow);
+      card.style.setProperty('--mascot-h', `${mascotH}px`);
+      card.style.setProperty('--card-title-font', `${titleFont}px`);
+      card.style.setProperty('--rank-font', `${rankFont}px`);
+      card.style.setProperty('--state-font', `${stateFont}px`);
+      card.style.setProperty('--winner-font', `${winnerFont}px`);
+
+      let headerTagHTML = '';
+      let statusPanelHTML = '';
+
+      if (lineupRank !== null) {
+        headerTagHTML = isLineupFirst
+          ? `<span class="group-header-tag">👑 1ST UP</span>`
+          : `<span class="group-header-tag">ORDER #${lineupRank}</span>`;
+        statusPanelHTML = `
+          <div class="order-rank-number">${formatOrdinal(lineupRank)}</div>
+          <div class="order-rank-caption">${isLineupFirst ? 'ROARS FIRST!' : 'IN LINE-UP'}</div>
+        `;
+      } else if (isHighlighting) {
+        headerTagHTML = `<span class="group-header-tag">👀 ROLLING</span>`;
+        statusPanelHTML = `<div class="state-pill selecting">GET READY...</div>`;
+      } else if (isWinner) {
+        headerTagHTML = `<span class="group-header-tag">⭐ SELECTED</span>`;
+        statusPanelHTML = `<div class="state-pill winner">UP FIRST! 🦖</div>`;
+      } else if (isAlreadySelected) {
+        headerTagHTML = `<span class="group-header-tag">✔ DONE</span>`;
+        statusPanelHTML = `<div class="state-pill already-picked">ALREADY PICKED</div>`;
+      } else {
+        headerTagHTML = `<span class="group-header-tag">READY</span>`;
+        statusPanelHTML = `<div class="state-pill waiting">WAITING TO ROAR</div>`;
+      }
+
+      card.innerHTML = `
+        <div class="group-card-header">
+          <h2 class="group-title">GROUP ${g}</h2>
+          ${headerTagHTML}
+        </div>
+        <div class="group-body">
+          <div class="group-mascot-box">
+            <img src="${mascotSrc}" alt="Group ${g} Dino Mascot" class="group-mascot-img" onerror="this.style.display='none'" />
+          </div>
+          <div class="group-status-panel">
+            ${statusPanelHTML}
+          </div>
+        </div>
+      `;
+
+      groupsArea.appendChild(card);
+    }
+  }
+
+  function renderLineupSidebar(animateRows = false) {
+    if (!generatedOrder || generatedOrder.length === 0) {
+      lineupSidebar.classList.add('hidden');
+      lineupList.innerHTML = '';
+      return;
+    }
+
+    lineupSidebar.classList.remove('hidden');
+    lineupList.innerHTML = '';
+
+    generatedOrder.forEach((groupNum, idx) => {
+      const pos = idx + 1;
+      const row = document.createElement('div');
+      row.className = 'lineup-row' + (pos === 1 ? ' is-first-row' : '');
+      if (animateRows) {
+        row.style.animationDelay = `${Math.min(idx * 0.06, 0.45)}s`;
+      } else {
+        row.style.animation = 'none';
+        row.style.opacity = '1';
+        row.style.transform = 'none';
+      }
+
+      row.innerHTML = `
+        <span class="lineup-pos">${formatOrdinal(pos)}</span>
+        <span class="lineup-group-name">— GROUP ${groupNum}</span>
+        ${pos === 1 ? '<span class="lineup-first-crown" aria-label="First group">👑</span>' : ''}
+      `;
+
+      lineupList.appendChild(row);
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    renderGroupBoxes();
+  });
+
+  /* ==================== SOUND TOGGLE ==================== */
+  soundToggleBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundToggleBtn.classList.toggle('muted', !soundEnabled);
+    soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+    soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+    soundLabel.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF';
+    if (soundEnabled) {
+      SFX.click();
+    }
+  });
+
+  /* ==================== INITIALIZE ==================== */
+  groupMascots = assignRandomMascots(numGroups);
+  syncControlsUI();
+  renderGroupBoxes();
+})();
+</script>
+</body>
+</html>

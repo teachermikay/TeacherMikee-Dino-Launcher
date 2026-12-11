@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>DINO DOODLE BOARD! — Dino Adventure World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&family=Fredoka+One&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #ffd43b;
+    --gold-dark: #e69d00;
+    --green: #40c057;
+    --green-dark: #2b8a3e;
+    --orange: #ff7b00;
+    --orange-dark: #cc5200;
+    --blue: #228be6;
+    --blue-dark: #1864ab;
+    --red: #fa5252;
+    --red-dark: #c92a2a;
+    --purple: #9775fa;
+    --purple-dark: #5f3dc4;
+    --cream: #fffdf5;
+    --brown: #4a2c11;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    background-color: #2d5a27;
+    background-image: url('ASSETS/dino-tool-bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.03) 40%, rgba(15, 32, 12, 0.30) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ================= HEADER ================= */
+  .top-header {
+    width: 100%;
+    flex-shrink: 0;
+    padding: clamp(5px, 0.72vh, 10px) clamp(10px, 1.4vw, 22px);
+    background: linear-gradient(180deg, rgba(26, 56, 22, 0.94) 0%, rgba(36, 76, 30, 0.86) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: clamp(3px, 0.42vh, 5px) solid #ffd43b;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 1vw, 14px);
+    flex-wrap: wrap;
+    z-index: 10;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 0.85vw, 13px);
+    flex: 0 0 auto;
+    max-width: 100%;
+    z-index: 2;
+  }
+
+  .world-logo {
+    height: clamp(34px, 4.9vh, 56px);
+    width: auto;
+    max-width: clamp(58px, 7vw, 120px);
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    flex-shrink: 0;
+  }
+
+  .title-badge {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.06;
+    flex-shrink: 0;
+  }
+
+  .main-title {
+    font-family: 'Fredoka One', 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(1.08rem, 1.72vw, 2.05rem);
+    letter-spacing: 0.9px;
+    color: #ffe066;
+    text-shadow:
+      0 3px 0 #8f4700,
+      0 5px 10px rgba(0, 0, 0, 0.55),
+      -1.5px -1.5px 0 #5c2d00,
+      1.5px -1.5px 0 #5c2d00,
+      -1.5px 1.5px 0 #5c2d00,
+      1.5px 1.5px 0 #5c2d00;
+    white-space: nowrap;
+  }
+
+  .sub-title {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(0.63rem, 0.8vw, 0.9rem);
+    font-weight: 700;
+    color: #b2f2bb;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+
+  .ctto-credit {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(0.58rem, 0.74vw, 0.84rem);
+    font-weight: 700;
+    color: #fff3bf;
+    letter-spacing: 0.25px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+
+  /* Mode Switcher & Global Actions Zone */
+  .header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(6px, 0.65vw, 10px);
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .mode-switch-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 0.5vw, 8px);
+    background: rgba(18, 40, 15, 0.65);
+    padding: clamp(3px, 0.4vh, 5px);
+    border-radius: clamp(12px, 1.25vw, 16px);
+    border: 2.5px solid rgba(255, 224, 102, 0.65);
+  }
+
+  .hdr-btn {
+    font-family: 'Londrina Solid', cursive, sans-serif;
+    font-size: clamp(0.82rem, 1.02vw, 1.22rem);
+    letter-spacing: 0.45px;
+    color: #ffffff;
+    border: 3px solid rgba(255,255,255,0.92);
+    border-radius: clamp(10px, 1.1vw, 14px);
+    padding: clamp(5px, 0.58vh, 8px) clamp(10px, 0.9vw, 16px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 0.4vw, 7px);
+    text-shadow: 0 2px 3px rgba(0,0,0,0.45);
+    transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .hdr-btn:hover:not(:disabled) {
+    transform: translateY(-1.5px) scale(1.025);
+    filter: brightness(1.07);
+  }
+
+  .hdr-btn:active:not(:disabled) {
+    transform: translateY(2px) scale(0.98);
+  }
+
+  .btn-mode {
+    background: linear-gradient(180deg, #495057 0%, #343a40 100%);
+    box-shadow: 0 3px 0 #1c1e21;
+    border-color: rgba(255, 255, 255, 0.55);
+    opacity: 0.88;
+  }
+
+  .btn-mode.active-single {
+    background: linear-gradient(180deg, #51cf66 0%, #2f9e44 100%);
+    box-shadow: 0 4px 0 #1b652a, 0 0 14px rgba(81, 207, 102, 0.65);
+    border-color: #ffe066;
+    opacity: 1;
+  }
+
+  .btn-mode.active-dual {
+    background: linear-gradient(180deg, #ff922b 0%, #f76707 100%);
+    box-shadow: 0 4px 0 #a63f00, 0 0 14px rgba(255, 146, 43, 0.65);
+    border-color: #ffe066;
+    opacity: 1;
+  }
+
+  .btn-clear-both {
+    background: linear-gradient(180deg, #ff6b6b 0%, #e03131 100%);
+    box-shadow: 0 4px 0 #961a1a, 0 6px 12px rgba(0,0,0,0.28);
+  }
+
+  .btn-clear-both.hidden {
+    display: none;
+  }
+
+  .btn-sound {
+    background: linear-gradient(180deg, #339af0 0%, #1c7ed6 100%);
+    box-shadow: 0 4px 0 #114b82, 0 6px 12px rgba(0,0,0,0.28);
+    min-width: clamp(74px, 5.6vw, 106px);
+  }
+
+  .btn-sound.muted {
+    background: linear-gradient(180deg, #868e96 0%, #495057 100%);
+    box-shadow: 0 4px 0 #2b3035, 0 6px 12px rgba(0,0,0,0.28);
+  }
+
+  /* ================= MAIN WORKSPACE ================= */
+  .main-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: clamp(6px, 0.85vh, 12px) clamp(10px, 1.3vw, 20px) clamp(7px, 0.95vh, 13px);
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Corner Decorative Dino Mascots (Positioned strictly in outer corners, never overlapping canvas/toolbars) */
+  .edge-mascot {
+    position: absolute;
+    z-index: 6;
+    pointer-events: none;
+    height: clamp(46px, 7.6vh, 84px);
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+    transition: transform 0.2s ease;
+  }
+
+  .edge-mascot-bl {
+    bottom: clamp(4px, 0.6vh, 10px);
+    left: clamp(4px, 0.6vw, 10px);
+  }
+
+  .edge-mascot-br {
+    bottom: clamp(4px, 0.6vh, 10px);
+    right: clamp(4px, 0.6vw, 10px);
+  }
+
+  .edge-mascot-tl {
+    top: clamp(4px, 0.6vh, 10px);
+    left: clamp(4px, 0.6vw, 10px);
+    height: clamp(40px, 6.4vh, 72px);
+  }
+
+  .edge-mascot-tr {
+    top: clamp(4px, 0.6vh, 10px);
+    right: clamp(4px, 0.6vw, 10px);
+    height: clamp(40px, 6.4vh, 72px);
+  }
+
+  /* Boards Container */
+  .boards-grid {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    gap: clamp(10px, 1.2vw, 18px);
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .boards-grid.dual-mode {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  /* Individual Whiteboard Frame */
+  .board-frame {
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border: clamp(4px, 0.45vw, 6px) solid var(--board-accent, #40c057);
+    border-radius: clamp(16px, 1.7vw, 24px);
+    box-shadow:
+      0 clamp(5px, 0.65vh, 8px) 0 var(--board-shadow, #2b8a3e),
+      0 10px 24px rgba(0, 0, 0, 0.34);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .board-frame.board-2 {
+    --board-accent: #f76707;
+    --board-shadow: #a63f00;
+  }
+
+  .boards-grid:not(.dual-mode) .board-frame.board-2 {
+    display: none;
+  }
+
+  /* Compact Single-Row Aligned Board Toolbar (Outside Drawing Canvas) */
+  .board-toolbar {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #fff9db 0%, #ffe8a1 100%);
+    border-bottom: 2.5px solid var(--board-accent, #40c057);
+    padding: clamp(4px, 0.5vh, 7px) clamp(8px, 0.9vw, 14px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(5px, 0.55vw, 10px);
+    flex-wrap: nowrap;
+    z-index: 4;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .board-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .board-frame.board-2 .board-toolbar {
+    background: linear-gradient(180deg, #fff4e6 0%, #ffd8a8 100%);
+  }
+
+  .board-title-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .board-label-pill {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.82rem, 1.05vw, 1.2rem);
+    color: #ffffff;
+    background: linear-gradient(180deg, #51cf66 0%, #2f9e44 100%);
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    padding: 2px 10px;
+    box-shadow: 0 2.5px 0 #1b652a;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    white-space: nowrap;
+  }
+
+  .board-frame.board-2 .board-label-pill {
+    background: linear-gradient(180deg, #ff922b 0%, #f76707 100%);
+    box-shadow: 0 2.5px 0 #a63f00;
+  }
+
+  /* Aligned Horizontal Row: Pen Colors + Pen Sizes + Undo + Clear */
+  .toolbar-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(5px, 0.5vw, 9px);
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+
+  /* Color Pen Palette */
+  .color-palette {
+    display: flex;
+    align-items: center;
+    gap: clamp(3px, 0.32vw, 6px);
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid #e67700;
+    border-radius: 10px;
+    padding: 3px 6px;
+    flex-shrink: 0;
+  }
+
+  .color-swatch {
+    width: clamp(23px, 1.85vw, 32px);
+    height: clamp(23px, 1.85vw, 32px);
+    border-radius: 50%;
+    border: 2.5px solid #ced4da;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    flex-shrink: 0;
+  }
+
+  .boards-grid.dual-mode .color-swatch {
+    width: clamp(20px, 1.48vw, 27px);
+    height: clamp(20px, 1.48vw, 27px);
+  }
+
+  .color-swatch:hover {
+    transform: scale(1.1);
+  }
+
+  .color-swatch.selected {
+    transform: scale(1.15);
+    border-color: #2b1807;
+    box-shadow: 0 0 0 2.5px #ffd43b, 0 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+  }
+
+  .color-swatch.selected::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.76rem, 0.92vw, 1.02rem);
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  }
+
+  .color-swatch[data-color="#ffd43b"].selected::after {
+    color: #2b1807;
+    text-shadow: none;
+  }
+
+  /* Pen Size Selector (1 = Thin, 2 = Medium, 3 = Thick) */
+  .pen-size-group {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid #228be6;
+    border-radius: 10px;
+    padding: 3px 5px;
+    flex-shrink: 0;
+  }
+
+  .pen-size-label {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.66rem, 0.76vw, 0.86rem);
+    color: #1864ab;
+    margin-right: 1px;
+    white-space: nowrap;
+  }
+
+  .boards-grid.dual-mode .pen-size-label {
+    display: none;
+  }
+
+  .size-btn {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.76rem, 0.88vw, 1rem);
+    min-width: clamp(26px, 2vw, 34px);
+    height: clamp(24px, 1.9vw, 32px);
+    padding: 0 5px;
+    border-radius: 8px;
+    border: 2px solid #74c0fc;
+    background: #e7f5ff;
+    color: #1864ab;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    transition: transform 0.1s ease, background 0.12s ease, color 0.12s ease;
+  }
+
+  .boards-grid.dual-mode .size-btn {
+    min-width: clamp(23px, 1.65vw, 29px);
+    height: clamp(22px, 1.65vw, 28px);
+    padding: 0 4px;
+    font-size: clamp(0.72rem, 0.82vw, 0.92rem);
+  }
+
+  .size-btn:hover {
+    background: #d0ebff;
+  }
+
+  .size-btn.selected {
+    background: linear-gradient(180deg, #339af0 0%, #1c7ed6 100%);
+    border-color: #1864ab;
+    color: #ffffff;
+    box-shadow: 0 2px 0 #114b82;
+    transform: scale(1.04);
+  }
+
+  .size-dot {
+    display: inline-block;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .size-dot-1 { width: 4px; height: 4px; }
+  .size-dot-2 { width: 7px; height: 7px; }
+  .size-dot-3 { width: 11px; height: 11px; }
+
+  /* Board Action Buttons (Undo & Clear This Board — Compact in the Same Row) */
+  .board-actions {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 0.4vw, 7px);
+    flex-shrink: 0;
+  }
+
+  .tool-btn {
+    font-family: 'Londrina Solid', cursive, sans-serif;
+    font-size: clamp(0.74rem, 0.88vw, 1.05rem);
+    letter-spacing: 0.35px;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    padding: clamp(4px, 0.45vh, 7px) clamp(7px, 0.62vw, 12px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    transition: transform 0.1s ease, filter 0.12s ease, opacity 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .boards-grid.dual-mode .tool-btn {
+    font-size: clamp(0.68rem, 0.78vw, 0.94rem);
+    padding: clamp(3.5px, 0.4vh, 6px) clamp(6px, 0.5vw, 9px);
+  }
+
+  .tool-btn:hover:not(:disabled) {
+    transform: translateY(-1px) scale(1.02);
+    filter: brightness(1.06);
+  }
+
+  .tool-btn:active:not(:disabled) {
+    transform: translateY(1.5px) scale(0.98);
+  }
+
+  .tool-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-undo {
+    background: linear-gradient(180deg, #9775fa 0%, #7048e8 100%);
+    box-shadow: 0 2.5px 0 #44248c;
+  }
+
+  .btn-clear-board {
+    background: linear-gradient(180deg, #ff8787 0%, #fa5252 100%);
+    box-shadow: 0 2.5px 0 #a61e1e;
+  }
+
+  /* ================= PURE WHITE (#FFFFFF) CANVAS SURFACE WRAPPER ================= */
+  .canvas-surface-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    background: #ffffff;
+    background-color: #ffffff;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .whiteboard-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  /* ================= CONFIRMATION MODAL ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 28, 10, 0.62);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .confirm-card {
+    width: min(94vw, 460px);
+    background: linear-gradient(180deg, #fffdf5 0%, #fff3bf 100%);
+    border: 5px solid #f76707;
+    border-radius: 26px;
+    padding: 22px 24px;
+    box-shadow: 0 8px 0 #a63f00, 0 18px 40px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    animation: modalPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes modalPop {
+    0%   { transform: scale(0.84); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .confirm-icon {
+    font-size: 2.6rem;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .confirm-title {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    color: #4a2c11;
+    margin-bottom: 8px;
+  }
+
+  .confirm-msg {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+    color: #5c3a18;
+    line-height: 1.4;
+    margin-bottom: 18px;
+  }
+
+  .confirm-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .modal-btn {
+    font-family: 'Londrina Solid', cursive, sans-serif;
+    font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: 14px;
+    padding: 10px 22px;
+    cursor: pointer;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s ease, filter 0.12s ease;
+    min-width: 132px;
+  }
+
+  .modal-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.06);
+  }
+
+  .modal-btn:active {
+    transform: translateY(2px) scale(0.98);
+  }
+
+  .modal-btn-confirm {
+    background: linear-gradient(180deg, #ff6b6b 0%, #e03131 100%);
+    box-shadow: 0 4px 0 #961a1a;
+  }
+
+  .modal-btn-cancel {
+    background: linear-gradient(180deg, #495057 0%, #343a40 100%);
+    box-shadow: 0 4px 0 #1c1e21;
+  }
+
+  /* ================= RESPONSIVE ADAPTATIONS ================= */
+  @media (max-width: 1360px) {
+    .top-header {
+      flex-direction: column;
+      align-items: stretch;
+      padding: clamp(5px, 0.65vh, 8px) clamp(10px, 1.3vw, 18px);
+      gap: clamp(4px, 0.55vh, 7px);
+    }
+    .brand-area {
+      justify-content: center;
+    }
+    .world-logo {
+      height: clamp(30px, 4.1vh, 44px);
+    }
+    .header-controls {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 1120px) {
+    .board-toolbar {
+      flex-wrap: wrap;
+    }
+    .toolbar-controls-row {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .boards-grid.dual-mode {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .edge-mascot {
+      height: 40px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .color-swatch {
+      width: 22px;
+      height: 22px;
+    }
+    .size-btn {
+      min-width: 24px;
+      height: 24px;
+      font-size: 0.74rem;
+    }
+    .tool-btn {
+      padding: 4px 6px;
+      font-size: 0.72rem;
+    }
+    .edge-mascot-tl, .edge-mascot-tr {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <!-- Dedicated Title, Subtitle, and CTTO Zone -->
+    <div class="brand-area">
+      <img src="ASSETS/dino-world-logo.png" alt="Dino Adventure World" class="world-logo" onerror="this.style.display='none'" />
+      <div class="title-badge">
+        <h1 class="main-title">DINO DOODLE BOARD!</h1>
+        <span class="sub-title">Draw, Write, and Let Your Ideas Roar!</span>
+        <span class="ctto-credit">CTTO: Made by Teacher Mikee "F.E.T"</span>
+      </div>
+    </div>
+
+    <!-- Mode Switcher & Global Controls Zone -->
+    <div class="header-controls">
+      <div class="mode-switch-group" role="group" aria-label="Whiteboard Mode Selection">
+        <button type="button" class="hdr-btn btn-mode active-single" id="singleModeBtn" aria-pressed="true">
+          <span>🦖</span>
+          <span>ONE DINO BOARD</span>
+        </button>
+
+        <button type="button" class="hdr-btn btn-mode" id="dualModeBtn" aria-pressed="false">
+          <span>🦕🦖</span>
+          <span>DOUBLE DINO BOARDS</span>
+        </button>
+      </div>
+
+      <button type="button" class="hdr-btn btn-clear-both hidden" id="clearBothBtn">
+        <span>🧹</span>
+        <span>CLEAR BOTH DINO BOARDS</span>
+      </button>
+
+      <button type="button" class="hdr-btn btn-sound" id="soundToggleBtn" aria-pressed="true">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">SOUND ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WHITEBOARD WORKSPACE -->
+  <main class="main-stage">
+    <!-- Decorative Corner Dino Mascots (Positioned strictly on outer corners) -->
+    <img src="ASSETS/dino-mascot1.png" alt="Dino Mascot 1" class="edge-mascot edge-mascot-tl" onerror="this.style.display='none'" />
+    <img src="ASSETS/dino-mascot2.png" alt="Dino Mascot 2" class="edge-mascot edge-mascot-tr" onerror="this.style.display='none'" />
+    <img src="ASSETS/dino-mascot3.png" alt="Dino Mascot 3" class="edge-mascot edge-mascot-bl" onerror="this.style.display='none'" />
+    <img src="ASSETS/dino-mascot4.png" alt="Dino Mascot 4" class="edge-mascot edge-mascot-br" onerror="this.style.display='none'" />
+
+    <!-- Single / Dual Boards Grid -->
+    <section class="boards-grid" id="boardsGrid" aria-label="Digital Classroom Whiteboards">
+      <!-- BOARD 1 -->
+      <article class="board-frame board-1" id="boardFrame1">
+        <div class="board-toolbar" id="toolbar1">
+          <div class="board-title-group">
+            <span class="board-label-pill" id="board1TitlePill">DINO BOARD</span>
+          </div>
+
+          <div class="toolbar-controls-row">
+            <!-- Color Swatches for Board 1 (No White Pen) -->
+            <div class="color-palette" id="colors1" role="group" aria-label="Board 1 Pen Colors"></div>
+
+            <!-- Pen Size 1, 2, 3 for Board 1 -->
+            <div class="pen-size-group" id="sizes1" role="group" aria-label="Board 1 Pen Thickness">
+              <span class="pen-size-label">SIZE:</span>
+              <button type="button" class="size-btn selected" data-size="1" aria-label="Thin Pen Size 1">
+                <span class="size-dot size-dot-1"></span>
+                <span>1</span>
+              </button>
+              <button type="button" class="size-btn" data-size="2" aria-label="Medium Pen Size 2">
+                <span class="size-dot size-dot-2"></span>
+                <span>2</span>
+              </button>
+              <button type="button" class="size-btn" data-size="3" aria-label="Thick Pen Size 3">
+                <span class="size-dot size-dot-3"></span>
+                <span>3</span>
+              </button>
+            </div>
+
+            <!-- Board 1 Actions (Aligned in the same toolbar row) -->
+            <div class="board-actions">
+              <button type="button" class="tool-btn btn-undo" id="undoBtn1" disabled>
+                <span>↩️</span>
+                <span>UNDO DINO STROKE</span>
+              </button>
+              <button type="button" class="tool-btn btn-clear-board" id="clearBtn1">
+                <span>🧽</span>
+                <span>CLEAR THIS BOARD</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-surface-wrap" id="surfaceWrap1">
+          <canvas class="whiteboard-canvas" id="canvas1" aria-label="Board 1 Drawing Canvas"></canvas>
+        </div>
+      </article>
+
+      <!-- BOARD 2 (Shown in Dual Board Mode) -->
+      <article class="board-frame board-2" id="boardFrame2">
+        <div class="board-toolbar" id="toolbar2">
+          <div class="board-title-group">
+            <span class="board-label-pill" id="board2TitlePill">BOARD 2</span>
+          </div>
+
+          <div class="toolbar-controls-row">
+            <!-- Color Swatches for Board 2 (No White Pen) -->
+            <div class="color-palette" id="colors2" role="group" aria-label="Board 2 Pen Colors"></div>
+
+            <!-- Pen Size 1, 2, 3 for Board 2 -->
+            <div class="pen-size-group" id="sizes2" role="group" aria-label="Board 2 Pen Thickness">
+              <span class="pen-size-label">SIZE:</span>
+              <button type="button" class="size-btn selected" data-size="1" aria-label="Thin Pen Size 1">
+                <span class="size-dot size-dot-1"></span>
+                <span>1</span>
+              </button>
+              <button type="button" class="size-btn" data-size="2" aria-label="Medium Pen Size 2">
+                <span class="size-dot size-dot-2"></span>
+                <span>2</span>
+              </button>
+              <button type="button" class="size-btn" data-size="3" aria-label="Thick Pen Size 3">
+                <span class="size-dot size-dot-3"></span>
+                <span>3</span>
+              </button>
+            </div>
+
+            <!-- Board 2 Actions (Aligned in the same toolbar row) -->
+            <div class="board-actions">
+              <button type="button" class="tool-btn btn-undo" id="undoBtn2" disabled>
+                <span>↩️</span>
+                <span>UNDO DINO STROKE</span>
+              </button>
+              <button type="button" class="tool-btn btn-clear-board" id="clearBtn2">
+                <span>🧽</span>
+                <span>CLEAR THIS BOARD</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-surface-wrap" id="surfaceWrap2">
+          <canvas class="whiteboard-canvas" id="canvas2" aria-label="Board 2 Drawing Canvas"></canvas>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<!-- CONFIRMATION MODAL FOR CLEARING BOARDS -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-card">
+    <div class="confirm-icon">🦖🧽</div>
+    <h2 class="confirm-title" id="confirmTitle">Clear This Board?</h2>
+    <p class="confirm-msg" id="confirmMessage">Are you sure you want to erase all drawings on this board?</p>
+    <div class="confirm-buttons">
+      <button type="button" class="modal-btn modal-btn-confirm" id="confirmYesBtn">CLEAR</button>
+      <button type="button" class="modal-btn modal-btn-cancel" id="confirmCancelBtn">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== CONSTANTS ==================== */
+  // White pen removed; all other existing pen colors preserved
+  const PEN_COLORS = [
+    { name: 'Black',  hex: '#1a1b1e' },
+    { name: 'Red',    hex: '#e03131' },
+    { name: 'Blue',   hex: '#1971c2' },
+    { name: 'Green',  hex: '#2f9e44' },
+    { name: 'Yellow', hex: '#ffd43b' },
+    { name: 'Orange', hex: '#f76707' },
+    { name: 'Purple', hex: '#7048e8' },
+    { name: 'Pink',   hex: '#e64980' }
+  ];
+
+  // Stroke thicknesses in normalized CSS pixels (1 = Thin, 2 = Medium, 3 = Thick)
+  const PEN_SIZE_WIDTHS = {
+    1: 3.5,
+    2: 8.5,
+    3: 17.5
+  };
+
+  /* ==================== WEB AUDIO API SFX ENGINE ==================== */
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playTone(freq, type, duration, offset = 0, gainVal = 0.14, slideTo = null) {
+    if (!soundEnabled) return;
+    ensureAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime + offset;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo !== null) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + duration);
+    }
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(gainVal, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  const SFX = {
+    click() {
+      playTone(540, 'triangle', 0.075, 0, 0.13, 690);
+    },
+    modeSwitch() {
+      playTone(440, 'triangle', 0.09, 0, 0.14, 587);
+      playTone(659, 'triangle', 0.12, 0.07, 0.14, 784);
+    },
+    undo() {
+      playTone(520, 'sine', 0.08, 0, 0.13, 390);
+    },
+    clear() {
+      const notes = [659, 523, 392];
+      notes.forEach((f, i) => playTone(f, 'triangle', 0.085, i * 0.05, 0.14, f * 0.9));
+    }
+  };
+
+  /* ==================== INDEPENDENT BOARD ENGINE ==================== */
+  class DinoWhiteboardInstance {
+    constructor(config) {
+      this.id = config.id;
+      this.canvas = config.canvas;
+      this.surfaceWrap = config.surfaceWrap;
+      this.colorsContainer = config.colorsContainer;
+      this.sizesContainer = config.sizesContainer;
+      this.undoBtn = config.undoBtn;
+      this.clearBtn = config.clearBtn;
+      this.onRequestClear = config.onRequestClear;
+
+      this.ctx = this.canvas.getContext('2d', { desynchronized: true });
+
+      // Independent board state
+      this.selectedColor = PEN_COLORS[0].hex; // Default Black
+      this.selectedSize = 1;                  // Default 1 (Thin)
+      this.strokes = [];                      // Array of completed strokes
+      this.activeStroke = null;               // Stroke currently being drawn
+      this.activePointerId = null;            // Single active pointer lock per board
+
+      // Logical canvas metrics
+      this.cssWidth = 0;
+      this.cssHeight = 0;
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      this.buildColorSwatches();
+      this.bindToolbarEvents();
+      this.bindPointerEvents();
+      this.syncToolbarUI();
+    }
+
+    buildColorSwatches() {
+      this.colorsContainer.innerHTML = '';
+      for (const item of PEN_COLORS) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'color-swatch';
+        btn.dataset.color = item.hex;
+        btn.style.backgroundColor = item.hex;
+        btn.title = `${item.name} Pen`;
+        btn.setAttribute('aria-label', `${item.name} Pen`);
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.selectedColor = item.hex;
+          SFX.click();
+          this.syncToolbarUI();
+        });
+        this.colorsContainer.appendChild(btn);
+      }
+    }
+
+    bindToolbarEvents() {
+      const sizeBtns = this.sizesContainer.querySelectorAll('.size-btn');
+      sizeBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sz = parseInt(btn.dataset.size, 10);
+          if (sz === 1 || sz === 2 || sz === 3) {
+            this.selectedSize = sz;
+            SFX.click();
+            this.syncToolbarUI();
+          }
+        });
+      });
+
+      this.undoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.undoLastStroke();
+      });
+
+      this.clearBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof this.onRequestClear === 'function') {
+          this.onRequestClear(this);
+        }
+      });
+    }
+
+    syncToolbarUI() {
+      // Update active color swatch
+      const swatches = this.colorsContainer.querySelectorAll('.color-swatch');
+      swatches.forEach((sw) => {
+        const isSel = sw.dataset.color === this.selectedColor;
+        sw.classList.toggle('selected', isSel);
+        sw.setAttribute('aria-pressed', String(isSel));
+      });
+
+      // Update active pen size button
+      const sizeBtns = this.sizesContainer.querySelectorAll('.size-btn');
+      sizeBtns.forEach((btn) => {
+        const isSel = parseInt(btn.dataset.size, 10) === this.selectedSize;
+        btn.classList.toggle('selected', isSel);
+        btn.setAttribute('aria-pressed', String(isSel));
+      });
+
+      // Update Undo availability
+      this.undoBtn.disabled = this.strokes.length === 0;
+    }
+
+    /* Convert pointer event clientX/Y into normalized [0..1] coordinates relative to this canvas only */
+    getNormalizedPoint(e) {
+      const rect = this.canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      return {
+        x: Math.max(0, Math.min(1, nx)),
+        y: Math.max(0, Math.min(1, ny))
+      };
+    }
+
+    bindPointerEvents() {
+      // Strict pointer event handling directly on the <canvas> element so touches outside never draw
+      this.canvas.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        if (this.activePointerId !== null) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        ensureAudio();
+
+        const pt = this.getNormalizedPoint(e);
+        if (!pt) return;
+
+        this.activePointerId = e.pointerId;
+        try {
+          this.canvas.setPointerCapture(e.pointerId);
+        } catch (_) {}
+
+        this.activeStroke = {
+          color: this.selectedColor,
+          size: this.selectedSize,
+          points: [pt]
+        };
+
+        this.redrawAll();
+      });
+
+      this.canvas.addEventListener('pointermove', (e) => {
+        if (this.activePointerId !== e.pointerId || !this.activeStroke) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        // Use coalesced events if supported for ultra-smooth stylus/smartboard handwriting
+        const events = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
+        let added = false;
+        for (const ev of events) {
+          const pt = this.getNormalizedPoint(ev);
+          if (!pt) continue;
+          const prev = this.activeStroke.points[this.activeStroke.points.length - 1];
+          const dx = (pt.x - prev.x) * this.cssWidth;
+          const dy = (pt.y - prev.y) * this.cssHeight;
+          if (dx * dx + dy * dy >= 0.35) {
+            this.activeStroke.points.push(pt);
+            added = true;
+          }
+        }
+
+        if (added) {
+          this.redrawAll();
+        }
+      });
+
+      const finishStroke = (e) => {
+        if (this.activePointerId !== e.pointerId) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        try {
+          if (this.canvas.hasPointerCapture(e.pointerId)) {
+            this.canvas.releasePointerCapture(e.pointerId);
+          }
+        } catch (_) {}
+
+        if (this.activeStroke && this.activeStroke.points.length > 0) {
+          this.strokes.push(this.activeStroke);
+        }
+        this.activeStroke = null;
+        this.activePointerId = null;
+
+        this.syncToolbarUI();
+        this.redrawAll();
+      };
+
+      this.canvas.addEventListener('pointerup', finishStroke);
+      this.canvas.addEventListener('pointercancel', finishStroke);
+    }
+
+    undoLastStroke() {
+      if (this.strokes.length === 0) return;
+      this.strokes.pop();
+      SFX.undo();
+      this.syncToolbarUI();
+      this.redrawAll();
+    }
+
+    clearBoard() {
+      this.strokes = [];
+      this.activeStroke = null;
+      this.activePointerId = null;
+      this.syncToolbarUI();
+      this.redrawAll();
+    }
+
+    resizeCanvas() {
+      const rect = this.surfaceWrap.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      this.cssWidth = rect.width;
+      this.cssHeight = rect.height;
+
+      const pixelW = Math.max(1, Math.round(this.cssWidth * this.dpr));
+      const pixelH = Math.max(1, Math.round(this.cssHeight * this.dpr));
+
+      if (this.canvas.width !== pixelW || this.canvas.height !== pixelH) {
+        this.canvas.width = pixelW;
+        this.canvas.height = pixelH;
+      }
+
+      this.redrawAll();
+    }
+
+    renderStroke(stroke) {
+      const pts = stroke.points;
+      if (!pts || pts.length === 0) return;
+
+      const w = this.cssWidth;
+      const h = this.cssHeight;
+      const lineWidth = PEN_SIZE_WIDTHS[stroke.size] || PEN_SIZE_WIDTHS[1];
+
+      this.ctx.save();
+      this.ctx.lineCap = 'round';
+      this.ctx.lineJoin = 'round';
+      this.ctx.strokeStyle = stroke.color;
+      this.ctx.fillStyle = stroke.color;
+      this.ctx.lineWidth = lineWidth;
+
+      if (pts.length === 1) {
+        const px = pts[0].x * w;
+        const py = pts[0].y * h;
+        this.ctx.beginPath();
+        this.ctx.arc(px, py, lineWidth * 0.5, 0, Math.PI * 2);
+        this.ctx.fill();
+        this.ctx.restore();
+        return;
+      }
+
+      this.ctx.beginPath();
+      this.ctx.moveTo(pts[0].x * w, pts[0].y * h);
+
+      if (pts.length === 2) {
+        this.ctx.lineTo(pts[1].x * w, pts[1].y * h);
+      } else {
+        // Quadratic midpoint smoothing for fluid, natural smartboard handwriting
+        for (let i = 1; i < pts.length - 1; i++) {
+          const xc = ((pts[i].x + pts[i + 1].x) * 0.5) * w;
+          const yc = ((pts[i].y + pts[i + 1].y) * 0.5) * h;
+          this.ctx.quadraticCurveTo(pts[i].x * w, pts[i].y * h, xc, yc);
+        }
+        const last = pts[pts.length - 1];
+        this.ctx.lineTo(last.x * w, last.y * h);
+      }
+
+      this.ctx.stroke();
+      this.ctx.restore();
+    }
+
+    redrawAll() {
+      if (!this.ctx || this.cssWidth <= 0 || this.cssHeight <= 0) return;
+
+      this.ctx.save();
+      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
+      // Fill pure white (#FFFFFF) writing background on every render
+      this.ctx.fillStyle = '#ffffff';
+      this.ctx.fillRect(0, 0, this.cssWidth, this.cssHeight);
+
+      for (const stroke of this.strokes) {
+        this.renderStroke(stroke);
+      }
+      if (this.activeStroke) {
+        this.renderStroke(this.activeStroke);
+      }
+
+      this.ctx.restore();
+    }
+  }
+
+  /* ==================== CONFIRMATION MODAL CONTROLLER ==================== */
+  const confirmModal = document.getElementById('confirmModal');
+  const confirmTitle = document.getElementById('confirmTitle');
+  const confirmMessage = document.getElementById('confirmMessage');
+  const confirmYesBtn = document.getElementById('confirmYesBtn');
+  const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+
+  let pendingConfirmAction = null;
+
+  function openConfirmDialog({ title, message, confirmLabel, onConfirm }) {
+    confirmTitle.textContent = title;
+    confirmMessage.textContent = message;
+    confirmYesBtn.textContent = confirmLabel;
+    pendingConfirmAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirmDialog() {
+    confirmModal.classList.remove('open');
+    pendingConfirmAction = null;
+  }
+
+  confirmYesBtn.addEventListener('click', () => {
+    const action = pendingConfirmAction;
+    closeConfirmDialog();
+    if (typeof action === 'function') {
+      action();
+    }
+  });
+
+  confirmCancelBtn.addEventListener('click', () => {
+    SFX.click();
+    closeConfirmDialog();
+  });
+
+  confirmModal.addEventListener('click', (e) => {
+    if (e.target === confirmModal) {
+      SFX.click();
+      closeConfirmDialog();
+    }
+  });
+
+  /* ==================== INSTANTIATE INDEPENDENT BOARDS ==================== */
+  let isDualMode = false;
+
+  const board1 = new DinoWhiteboardInstance({
+    id: 1,
+    canvas: document.getElementById('canvas1'),
+    surfaceWrap: document.getElementById('surfaceWrap1'),
+    colorsContainer: document.getElementById('colors1'),
+    sizesContainer: document.getElementById('sizes1'),
+    undoBtn: document.getElementById('undoBtn1'),
+    clearBtn: document.getElementById('clearBtn1'),
+    onRequestClear: (boardInstance) => {
+      if (isDualMode) {
+        // Dual Board Mode: clear Board 1 immediately with no confirmation popup
+        boardInstance.clearBoard();
+        SFX.clear();
+        return;
+      }
+      SFX.click();
+      openConfirmDialog({
+        title: 'Clear this Dino Board?',
+        message: 'Erase all writing and drawings on this Dino Board?',
+        confirmLabel: 'CLEAR',
+        onConfirm: () => {
+          boardInstance.clearBoard();
+          SFX.clear();
+        }
+      });
+    }
+  });
+
+  const board2 = new DinoWhiteboardInstance({
+    id: 2,
+    canvas: document.getElementById('canvas2'),
+    surfaceWrap: document.getElementById('surfaceWrap2'),
+    colorsContainer: document.getElementById('colors2'),
+    sizesContainer: document.getElementById('sizes2'),
+    undoBtn: document.getElementById('undoBtn2'),
+    clearBtn: document.getElementById('clearBtn2'),
+    onRequestClear: (boardInstance) => {
+      if (isDualMode) {
+        // Dual Board Mode: clear Board 2 immediately with no confirmation popup
+        boardInstance.clearBoard();
+        SFX.clear();
+        return;
+      }
+      SFX.click();
+      openConfirmDialog({
+        title: 'Clear BOARD 2?',
+        message: 'Erase all writing and drawings on BOARD 2? (BOARD 1 will not be affected.)',
+        confirmLabel: 'CLEAR',
+        onConfirm: () => {
+          boardInstance.clearBoard();
+          SFX.clear();
+        }
+      });
+    }
+  });
+
+  /* ==================== MODE SWITCHING & GLOBAL BUTTONS ==================== */
+  const boardsGrid = document.getElementById('boardsGrid');
+  const singleModeBtn = document.getElementById('singleModeBtn');
+  const dualModeBtn = document.getElementById('dualModeBtn');
+  const clearBothBtn = document.getElementById('clearBothBtn');
+  const board1TitlePill = document.getElementById('board1TitlePill');
+  const board2TitlePill = document.getElementById('board2TitlePill');
+
+  const soundToggleBtn = document.getElementById('soundToggleBtn');
+  const soundIcon = document.getElementById('soundIcon');
+  const soundLabel = document.getElementById('soundLabel');
+
+  function resizeAllVisibleBoards() {
+    board1.resizeCanvas();
+    if (isDualMode) {
+      board2.resizeCanvas();
+    }
+  }
+
+  function setBoardMode(dual) {
+    if (isDualMode === dual) return;
+    isDualMode = dual;
+
+    boardsGrid.classList.toggle('dual-mode', isDualMode);
+    singleModeBtn.classList.toggle('active-single', !isDualMode);
+    singleModeBtn.setAttribute('aria-pressed', String(!isDualMode));
+
+    dualModeBtn.classList.toggle('active-dual', isDualMode);
+    dualModeBtn.setAttribute('aria-pressed', String(isDualMode));
+
+    clearBothBtn.classList.toggle('hidden', !isDualMode);
+
+    board1TitlePill.textContent = isDualMode ? 'BOARD 1' : 'DINO BOARD';
+    board2TitlePill.textContent = 'BOARD 2';
+
+    SFX.modeSwitch();
+
+    // Wait one animation frame for CSS grid layout to settle before measuring and redrawing
+    requestAnimationFrame(() => {
+      resizeAllVisibleBoards();
+    });
+  }
+
+  singleModeBtn.addEventListener('click', () => setBoardMode(false));
+  dualModeBtn.addEventListener('click', () => setBoardMode(true));
+
+  clearBothBtn.addEventListener('click', () => {
+    SFX.click();
+    openConfirmDialog({
+      title: 'Clear Both Dino Boards?',
+      message: 'Erase all writing and drawings on BOTH BOARD 1 and BOARD 2?',
+      confirmLabel: 'CLEAR BOTH',
+      onConfirm: () => {
+        board1.clearBoard();
+        board2.clearBoard();
+        SFX.clear();
+      }
+    });
+  });
+
+  soundToggleBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundToggleBtn.classList.toggle('muted', !soundEnabled);
+    soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+    soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+    soundLabel.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF';
+    if (soundEnabled) {
+      SFX.click();
+    }
+  });
+
+  /* ==================== RESIZE & INITIALIZATION ==================== */
+  window.addEventListener('resize', resizeAllVisibleBoards);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => {
+      resizeAllVisibleBoards();
+    });
+    ro.observe(document.getElementById('surfaceWrap1'));
+    ro.observe(document.getElementById('surfaceWrap2'));
+  }
+
+  // Initial sizing & crisp vector stroke rendering
+  requestAnimationFrame(() => {
+    resizeAllVisibleBoards();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>DINO TIME BLAST! — Dino Adventure World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&family=Fredoka+One&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #ffd43b;
+    --gold-dark: #e69d00;
+    --green: #40c057;
+    --green-dark: #2b8a3e;
+    --orange: #ff7b00;
+    --orange-dark: #cc5200;
+    --blue: #228be6;
+    --blue-dark: #1864ab;
+    --red: #fa5252;
+    --red-dark: #c92a2a;
+    --purple: #9775fa;
+    --purple-dark: #5f3dc4;
+    --cream: #fffdf5;
+    --brown: #4a2c11;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    background-color: #2d5a27;
+    background-image: url('ASSETS/dino-tool-bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.03) 40%, rgba(15, 32, 12, 0.30) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ================= HEADER (UNOBSTRUCTED DEDICATED AREAS) ================= */
+  .top-header {
+    width: 100%;
+    flex-shrink: 0;
+    padding: clamp(6px, 0.85vh, 11px) clamp(10px, 1.4vw, 22px);
+    background: linear-gradient(180deg, rgba(26, 56, 22, 0.94) 0%, rgba(36, 76, 30, 0.86) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: clamp(3px, 0.45vh, 5px) solid #ffd43b;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 1.1vw, 16px);
+    flex-wrap: wrap;
+    z-index: 10;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 0.9vw, 14px);
+    flex: 0 0 auto;
+    max-width: 100%;
+    z-index: 2;
+  }
+
+  .world-logo {
+    height: clamp(36px, 5.4vh, 62px);
+    width: auto;
+    max-width: clamp(60px, 7.5vw, 130px);
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    flex-shrink: 0;
+  }
+
+  .title-badge {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.08;
+    flex-shrink: 0;
+  }
+
+  .main-title {
+    font-family: 'Fredoka One', 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(1.12rem, 1.8vw, 2.15rem);
+    letter-spacing: 0.9px;
+    color: #ffe066;
+    text-shadow:
+      0 3px 0 #8f4700,
+      0 5px 10px rgba(0, 0, 0, 0.55),
+      -1.5px -1.5px 0 #5c2d00,
+      1.5px -1.5px 0 #5c2d00,
+      -1.5px 1.5px 0 #5c2d00,
+      1.5px 1.5px 0 #5c2d00;
+    white-space: nowrap;
+  }
+
+  .sub-title {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(0.65rem, 0.84vw, 0.94rem);
+    font-weight: 700;
+    color: #b2f2bb;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .ctto-credit {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-size: clamp(0.6rem, 0.76vw, 0.86rem);
+    font-weight: 700;
+    color: #fff3bf;
+    letter-spacing: 0.25px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* Controls & Action Buttons Zone */
+  .header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(6px, 0.7vw, 11px);
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  /* Time Settings Panel */
+  .settings-panel {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 0.65vw, 10px);
+    background: rgba(255, 253, 245, 0.96);
+    padding: clamp(4px, 0.5vh, 6px) clamp(8px, 0.8vw, 12px);
+    border-radius: clamp(11px, 1.3vw, 15px);
+    border: 3px solid #f59f00;
+    box-shadow: 0 4px 0 #b36b00, 0 6px 12px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+    transition: opacity 0.18s ease, filter 0.18s ease;
+  }
+
+  .settings-panel.locked {
+    background: rgba(241, 243, 245, 0.95);
+    border-color: #adb5bd;
+    box-shadow: 0 4px 0 #6c757d, 0 6px 12px rgba(0,0,0,0.2);
+  }
+
+  .control-unit {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 0.45vw, 7px);
+  }
+
+  .control-label {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.66rem, 0.78vw, 0.94rem);
+    color: var(--brown);
+    white-space: nowrap;
+  }
+
+  .stepper-box {
+    display: flex;
+    align-items: center;
+    background: #fff3bf;
+    border: 2px solid #e67700;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+
+  .settings-panel.locked .stepper-box {
+    border-color: #868e96;
+    background: #e9ecef;
+  }
+
+  .step-btn {
+    font-family: 'Londrina Solid', cursive, sans-serif;
+    font-size: clamp(0.95rem, 1.15vw, 1.32rem);
+    line-height: 1;
+    width: clamp(26px, 2vw, 36px);
+    height: clamp(26px, 3.1vh, 36px);
+    border: none;
+    background: #ffd43b;
+    color: #4a2c11;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s, transform 0.08s;
+  }
+
+  .step-btn:hover:not(:disabled) {
+    background: #fcc419;
+  }
+
+  .step-btn:active:not(:disabled) {
+    background: #f59f00;
+    transform: scale(0.94);
+  }
+
+  .step-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: #dee2e6;
+  }
+
+  .num-input {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.88rem, 1.1vw, 1.24rem);
+    width: clamp(36px, 2.8vw, 52px);
+    height: clamp(26px, 3.1vh, 36px);
+    border: none;
+    border-left: 2px solid #e67700;
+    border-right: 2px solid #e67700;
+    background: #ffffff;
+    color: #2b1807;
+    text-align: center;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-appearance: textfield;
+  }
+
+  .settings-panel.locked .num-input {
+    border-left-color: #868e96;
+    border-right-color: #868e96;
+    background: #f8f9fa;
+    color: #495057;
+    cursor: not-allowed;
+  }
+
+  .num-input::-webkit-outer-spin-button,
+  .num-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .num-input:focus:not(:disabled) {
+    background: #fff9db;
+  }
+
+  .panel-divider {
+    width: 2px;
+    height: clamp(18px, 2.4vh, 28px);
+    background: #ffe066;
+  }
+
+  .selected-time-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #ebfbee;
+    border: 2px solid #40c057;
+    border-radius: 9px;
+    padding: clamp(2px, 0.35vh, 4px) clamp(7px, 0.65vw, 11px);
+    white-space: nowrap;
+  }
+
+  .selected-time-value {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.85rem, 1.02vw, 1.18rem);
+    color: #2b8a3e;
+  }
+
+  /* Header Action Buttons */
+  .action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(5px, 0.55vw, 9px);
+    flex-wrap: wrap;
+  }
+
+  .hdr-btn {
+    font-family: 'Londrina Solid', cursive, sans-serif;
+    font-size: clamp(0.8rem, 1vw, 1.22rem);
+    letter-spacing: 0.45px;
+    color: #ffffff;
+    border: 3px solid rgba(255,255,255,0.92);
+    border-radius: clamp(10px, 1.1vw, 15px);
+    padding: clamp(5px, 0.6vh, 9px) clamp(9px, 0.85vw, 15px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 0.35vw, 6px);
+    text-shadow: 0 2px 3px rgba(0,0,0,0.45);
+    transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .hdr-btn:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.07);
+  }
+
+  .hdr-btn:active:not(:disabled) {
+    transform: translateY(2px) scale(0.98);
+  }
+
+  .hdr-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .btn-start {
+    background: linear-gradient(180deg, #51cf66 0%, #2f9e44 100%);
+    box-shadow: 0 4px 0 #1b652a, 0 7px 14px rgba(0,0,0,0.28);
+  }
+
+  .btn-pause {
+    background: linear-gradient(180deg, #ff922b 0%, #f76707 100%);
+    box-shadow: 0 4px 0 #a63f00, 0 7px 14px rgba(0,0,0,0.28);
+  }
+
+  .btn-reset {
+    background: linear-gradient(180deg, #ff6b6b 0%, #e03131 100%);
+    box-shadow: 0 4px 0 #961a1a, 0 7px 14px rgba(0,0,0,0.28);
+  }
+
+  .btn-sound {
+    background: linear-gradient(180deg, #339af0 0%, #1c7ed6 100%);
+    box-shadow: 0 4px 0 #114b82, 0 7px 14px rgba(0,0,0,0.28);
+    min-width: clamp(74px, 5.6vw, 108px);
+  }
+
+  .btn-sound.muted {
+    background: linear-gradient(180deg, #868e96 0%, #495057 100%);
+    box-shadow: 0 4px 0 #2b3035, 0 7px 14px rgba(0,0,0,0.28);
+  }
+
+  /* ================= MAIN TIMER STAGE WITH 4 CORNER DINO MASCOTS ================= */
+  .main-stage {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: clamp(10px, 1.8vh, 22px) clamp(12px, 2vw, 28px);
+    display: grid;
+    grid-template-columns: minmax(76px, 16vw) minmax(0, 1fr) minmax(76px, 16vw);
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      "m1 timer m2"
+      "m3 timer m4";
+    align-items: center;
+    justify-items: center;
+    gap: clamp(8px, 1.3vw, 18px);
+    overflow: hidden;
+  }
+
+  .mascot-slot {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .mascot-ul { grid-area: m1; align-items: flex-start; justify-content: flex-end; }
+  .mascot-ur { grid-area: m2; align-items: flex-start; justify-content: flex-start; }
+  .mascot-ll { grid-area: m3; align-items: flex-end; justify-content: flex-end; }
+  .mascot-lr { grid-area: m4; align-items: flex-end; justify-content: flex-start; }
+
+  .corner-mascot {
+    height: clamp(86px, 23vh, 255px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+    transform-origin: bottom center;
+  }
+
+  /* Gentle Idle Animations */
+  .mascot-ul .corner-mascot {
+    animation: dinoSwayLeft 3.4s ease-in-out infinite;
+  }
+  .mascot-ur .corner-mascot {
+    animation: dinoSwayRight 3.7s ease-in-out infinite;
+  }
+  .mascot-ll .corner-mascot {
+    animation: dinoBounceSlow 3.1s ease-in-out infinite;
+  }
+  .mascot-lr .corner-mascot {
+    animation: dinoBounceSlow 3.5s ease-in-out 0.6s infinite;
+  }
+
+  /* Lively animations when timer is running or time is up */
+  .app-shell.state-running .corner-mascot {
+    animation-duration: 1.5s;
+  }
+
+  .app-shell.state-timesup .corner-mascot {
+    animation: dinoCelebrateJump 0.55s ease-in-out infinite alternate;
+  }
+
+  @keyframes dinoSwayLeft {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-8px) rotate(2.5deg); }
+  }
+
+  @keyframes dinoSwayRight {
+    0%, 100% { transform: translateY(0) rotate(2deg); }
+    50%      { transform: translateY(-8px) rotate(-2.5deg); }
+  }
+
+  @keyframes dinoBounceSlow {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-9px) scale(1.03); }
+  }
+
+  @keyframes dinoCelebrateJump {
+    0%   { transform: translateY(0) rotate(-4deg) scale(1); }
+    100% { transform: translateY(-16px) rotate(4deg) scale(1.07); }
+  }
+
+  /* ================= CENTER COUNTDOWN TIMER FRAME ================= */
+  .timer-center-area {
+    grid-area: timer;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+
+  .timer-outer-frame {
+    width: min(100%, 840px);
+    height: min(100%, 540px);
+    max-height: 100%;
+    background: linear-gradient(180deg, #ff922b 0%, #f76707 52%, #d9480f 100%);
+    border: clamp(5px, 0.75vw, 9px) solid #ffe066;
+    border-radius: clamp(24px, 3vw, 42px);
+    padding: clamp(9px, 1.35vh, 16px);
+    box-shadow:
+      0 clamp(8px, 1.1vh, 14px) 0 #8f3200,
+      0 18px 38px rgba(0, 0, 0, 0.48);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+
+  /* Subtle Running Animation on Timer Frame */
+  .app-shell.state-running .timer-outer-frame {
+    border-color: #8ce99a;
+    animation: runningFramePulse 1.4s ease-in-out infinite alternate;
+  }
+
+  @keyframes runningFramePulse {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 clamp(8px, 1.1vh, 14px) 0 #8f3200, 0 0 0 0 rgba(81, 207, 102, 0.0), 0 18px 38px rgba(0, 0, 0, 0.48);
+    }
+    100% {
+      transform: scale(1.012);
+      box-shadow: 0 clamp(8px, 1.1vh, 14px) 0 #8f3200, 0 0 0 8px rgba(81, 207, 102, 0.45), 0 22px 44px rgba(0, 0, 0, 0.52);
+    }
+  }
+
+  /* Paused Visual State */
+  .app-shell.state-paused .timer-outer-frame {
+    background: linear-gradient(180deg, #339af0 0%, #1c7ed6 55%, #1864ab 100%);
+    border-color: #a5d8ff;
+    box-shadow: 0 clamp(8px, 1.1vh, 14px) 0 #0b3c6e, 0 18px 38px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Time's Up Alert Visual State */
+  .app-shell.state-timesup .timer-outer-frame {
+    background: linear-gradient(180deg, #ff6b6b 0%, #f03e3e 52%, #c92a2a 100%);
+    border-color: #ffd43b;
+    animation: timesUpShakePulse 0.55s ease-in-out infinite alternate;
+  }
+
+  @keyframes timesUpShakePulse {
+    0% {
+      transform: scale(1) rotate(-0.6deg);
+      box-shadow: 0 clamp(8px, 1.1vh, 14px) 0 #7a1212, 0 0 0 4px #ffd43b, 0 0 26px rgba(255, 107, 107, 0.85);
+    }
+    100% {
+      transform: scale(1.028) rotate(0.6deg);
+      box-shadow: 0 clamp(8px, 1.1vh, 14px) 0 #7a1212, 0 0 0 10px #ffe066, 0 0 48px rgba(255, 212, 59, 1);
+    }
+  }
+
+  .timer-inner-screen {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    background: radial-gradient(circle at center, #ffffff 0%, #fffdf5 68%, #fff3bf 100%);
+    border: clamp(4px, 0.55vw, 6px) solid #40c057;
+    border-radius: clamp(18px, 2.2vw, 32px);
+    padding: clamp(10px, 1.6vh, 22px) clamp(14px, 2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(6px, 1vh, 14px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .app-shell.state-paused .timer-inner-screen {
+    border-color: #228be6;
+    background: radial-gradient(circle at center, #ffffff 0%, #f8fbff 68%, #d0ebff 100%);
+  }
+
+  .app-shell.state-timesup .timer-inner-screen {
+    border-color: #fa5252;
+    background: radial-gradient(circle at center, #fffdf5 0%, #fff3bf 65%, #ffe3e3 100%);
+  }
+
+  /* State Pill Banner Inside Top of Timer Box */
+  .timer-state-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: clamp(4px, 0.65vh, 8px) clamp(14px, 1.8vw, 26px);
+    border-radius: 999px;
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.92rem, 1.45vw, 1.55rem);
+    letter-spacing: 0.7px;
+    background: #ebfbee;
+    border: 3px solid #40c057;
+    color: #2b8a3e;
+    box-shadow: 0 3px 0 #2b8a3e;
+    white-space: nowrap;
+  }
+
+  .app-shell.state-running .timer-state-pill {
+    background: linear-gradient(180deg, #51cf66 0%, #2f9e44 100%);
+    border-color: #ffffff;
+    color: #ffffff;
+    box-shadow: 0 3px 0 #1b652a;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+
+  .app-shell.state-paused .timer-state-pill {
+    background: linear-gradient(180deg, #339af0 0%, #1c7ed6 100%);
+    border-color: #ffffff;
+    color: #ffffff;
+    box-shadow: 0 3px 0 #114b82;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    animation: pausedBlink 1.3s ease-in-out infinite alternate;
+  }
+
+  @keyframes pausedBlink {
+    0%   { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.78; transform: scale(0.98); }
+  }
+
+  .app-shell.state-timesup .timer-state-pill {
+    background: linear-gradient(180deg, #ff6b6b 0%, #e03131 100%);
+    border-color: #ffd43b;
+    color: #ffffff;
+    box-shadow: 0 4px 0 #8f1919;
+    text-shadow: 0 2px 3px rgba(0,0,0,0.45);
+  }
+
+  /* Huge Smartboard Countdown Numbers */
+  .countdown-digits-wrap {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .countdown-digits {
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(4.2rem, min(18vw, 27vh), 15.5rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: #2b8a3e;
+    text-shadow:
+      0 5px 0 #b2f2bb,
+      0 10px 20px rgba(0, 0, 0, 0.16);
+    transition: color 0.2s ease, text-shadow 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .app-shell.state-running .countdown-digits {
+    color: #237032;
+  }
+
+  .app-shell.state-warning-low .countdown-digits {
+    color: #e67700;
+    text-shadow:
+      0 5px 0 #ffe066,
+      0 10px 20px rgba(230, 119, 0, 0.24);
+  }
+
+  .app-shell.state-paused .countdown-digits {
+    color: #1864ab;
+    text-shadow:
+      0 5px 0 #a5d8ff,
+      0 10px 20px rgba(24, 100, 171, 0.2);
+  }
+
+  .app-shell.state-timesup .countdown-digits {
+    color: #c92a2a;
+    text-shadow:
+      0 5px 0 #ffc9c9,
+      0 10px 24px rgba(201, 42, 42, 0.32);
+    animation: digitsCelebrate 0.55s ease-in-out infinite alternate;
+  }
+
+  @keyframes digitsCelebrate {
+    0%   { transform: scale(1); }
+    100% { transform: scale(1.045); }
+  }
+
+  /* Bottom Progress Bar + Time's Up Message Area */
+  .timer-footer-area {
+    flex-shrink: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(5px, 0.8vh, 10px);
+  }
+
+  .timesup-banner {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #ffd43b 0%, #fcc419 100%);
+    border: 3px solid #f76707;
+    border-radius: 16px;
+    padding: clamp(5px, 0.7vh, 9px) clamp(14px, 2vw, 28px);
+    box-shadow: 0 4px 0 #b34700;
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.05rem, 2vw, 2.05rem);
+    color: #5c2d00;
+    text-align: center;
+    animation: bannerPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .app-shell.state-timesup .timesup-banner {
+    display: inline-flex;
+  }
+
+  @keyframes bannerPopIn {
+    0%   { transform: scale(0.75); opacity: 0; }
+    70%  { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .progress-track {
+    width: 92%;
+    height: clamp(12px, 1.7vh, 20px);
+    background: #e9ecef;
+    border: 3px solid #adb5bd;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.14);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #51cf66 0%, #2f9e44 100%);
+    border-radius: 999px;
+    transition: width 0.22s linear, background 0.3s ease;
+  }
+
+  .app-shell.state-warning-low .progress-fill {
+    background: linear-gradient(90deg, #fcc419 0%, #f76707 100%);
+  }
+
+  .app-shell.state-paused .progress-fill {
+    background: linear-gradient(90deg, #4dabf7 0%, #1c7ed6 100%);
+  }
+
+  .app-shell.state-timesup .progress-fill {
+    width: 0% !important;
+  }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 120;
+  }
+
+  /* ================= RESPONSIVE ADAPTATIONS ================= */
+  @media (max-width: 1380px) {
+    .top-header {
+      flex-direction: column;
+      align-items: stretch;
+      padding: clamp(5px, 0.75vh, 9px) clamp(10px, 1.4vw, 20px);
+      gap: clamp(4px, 0.65vh, 8px);
+    }
+    .brand-area {
+      justify-content: center;
+    }
+    .world-logo {
+      height: clamp(32px, 4.4vh, 48px);
+    }
+    .header-controls {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(5px, 0.65vw, 9px);
+    }
+  }
+
+  @media (max-width: 780px) {
+    .main-stage {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(58px, 13vh) minmax(0, 1fr) minmax(58px, 13vh);
+      grid-template-areas:
+        "m1 m2"
+        "timer timer"
+        "m3 m4";
+      padding: 8px 12px;
+      gap: 6px;
+    }
+    .mascot-ul, .mascot-ll { justify-content: center; align-items: center; }
+    .mascot-ur, .mascot-lr { justify-content: center; align-items: center; }
+    .corner-mascot {
+      height: clamp(52px, 11.5vh, 95px);
+    }
+    .countdown-digits {
+      font-size: clamp(3.6rem, 20vw, 7.5rem);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hdr-btn {
+      padding: 4px 7px;
+      font-size: 0.76rem;
+    }
+    .main-title {
+      font-size: 1.02rem;
+    }
+    .sub-title, .ctto-credit {
+      font-size: 0.56rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app-shell state-ready" id="appShell">
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <!-- Dedicated Title, Subtitle, and CTTO Area -->
+    <div class="brand-area">
+      <img src="ASSETS/dino-world-logo.png" alt="Dino Adventure World" class="world-logo" onerror="this.style.display='none'" />
+      <div class="title-badge">
+        <h1 class="main-title">DINO TIME BLAST!</h1>
+        <span class="sub-title">Tick-Tock, Dino! Race Against Time!</span>
+        <span class="ctto-credit">CTTO: Made by Teacher Mikee "F.E.T"</span>
+      </div>
+    </div>
+
+    <!-- Separate Time Settings & Main Action Buttons Area -->
+    <div class="header-controls">
+      <!-- Time Controls (Minutes & Seconds) -->
+      <div class="settings-panel" id="settingsPanel" aria-label="Timer Duration Settings">
+        <!-- MINUTES -->
+        <div class="control-unit">
+          <span class="control-label">MINUTES</span>
+          <div class="stepper-box">
+            <button type="button" class="step-btn" id="minDecBtn" aria-label="Decrease minutes">–</button>
+            <input type="number" id="minutesInput" class="num-input" value="1" min="0" max="99" step="1" inputmode="numeric" aria-label="Minutes" />
+            <button type="button" class="step-btn" id="minIncBtn" aria-label="Increase minutes">+</button>
+          </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <!-- SECONDS -->
+        <div class="control-unit">
+          <span class="control-label">SECONDS</span>
+          <div class="stepper-box">
+            <button type="button" class="step-btn" id="secDecBtn" aria-label="Decrease seconds">–</button>
+            <input type="number" id="secondsInput" class="num-input" value="0" min="0" max="59" step="1" inputmode="numeric" aria-label="Seconds" />
+            <button type="button" class="step-btn" id="secIncBtn" aria-label="Increase seconds">+</button>
+          </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <!-- Selected Digital Time Readout -->
+        <div class="selected-time-badge" aria-live="polite">
+          <span class="control-label">SET:</span>
+          <span class="selected-time-value" id="selectedTimeDisplay">01:00</span>
+        </div>
+      </div>
+
+      <!-- Main Action Buttons -->
+      <div class="action-buttons">
+        <button type="button" class="hdr-btn btn-start" id="startBtn">
+          <span>🦖</span>
+          <span>LET'S ROAR!</span>
+        </button>
+
+        <button type="button" class="hdr-btn btn-pause" id="pauseBtn" disabled>
+          <span>⏸️</span>
+          <span>FREEZE TIME!</span>
+        </button>
+
+        <button type="button" class="hdr-btn btn-reset" id="resetBtn">
+          <span>🔄</span>
+          <span>RESTART THE DINO CLOCK!</span>
+        </button>
+
+        <button type="button" class="hdr-btn btn-sound" id="soundToggleBtn" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">SOUND ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN TIMER STAGE WITH 4 CORNER DINO MASCOTS -->
+  <main class="main-stage">
+    <!-- Upper-Left Dino Mascot -->
+    <div class="mascot-slot mascot-ul">
+      <img src="ASSETS/dino-mascot1.png" alt="Dino Mascot 1" class="corner-mascot" onerror="this.style.display='none'" />
+    </div>
+
+    <!-- Upper-Right Dino Mascot -->
+    <div class="mascot-slot mascot-ur">
+      <img src="ASSETS/dino-mascot2.png" alt="Dino Mascot 2" class="corner-mascot" onerror="this.style.display='none'" />
+    </div>
+
+    <!-- Center Main Countdown Timer Display -->
+    <section class="timer-center-area" aria-label="Classroom Countdown Timer">
+      <div class="timer-outer-frame">
+        <div class="timer-inner-screen">
+          <div class="timer-state-pill" id="timerStatePill" role="status" aria-live="polite">
+            <span id="statePillIcon">🦕</span>
+            <span id="statePillText">READY TO ROAR!</span>
+          </div>
+
+          <div class="countdown-digits-wrap">
+            <div class="countdown-digits" id="countdownDisplay" aria-live="off">01:00</div>
+          </div>
+
+          <div class="timer-footer-area">
+            <div class="timesup-banner" id="timesUpBanner" role="alert">
+              <span>🦖⏰</span>
+              <span>TIME'S UP, LITTLE DINOS!</span>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower-Left Dino Mascot -->
+    <div class="mascot-slot mascot-ll">
+      <img src="ASSETS/dino-mascot3.png" alt="Dino Mascot 3" class="corner-mascot" onerror="this.style.display='none'" />
+    </div>
+
+    <!-- Lower-Right Dino Mascot -->
+    <div class="mascot-slot mascot-lr">
+      <img src="ASSETS/dino-mascot4.png" alt="Dino Mascot 4" class="corner-mascot" onerror="this.style.display='none'" />
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== CONSTANTS & TIMER STATE ==================== */
+  const SFX_VOLUME = 0.70; // Required 70% volume for timer SFX and time-up alarm
+  const MAX_MINUTES = 99;
+
+  let setMinutes = 1;
+  let setSeconds = 0;
+
+  let totalDurationSeconds = 60;
+  let remainingSeconds = 60;
+  let endTimestampMs = 0;
+
+  // States: 'ready' | 'running' | 'paused' | 'timesup'
+  let timerState = 'ready';
+  let countdownIntervalId = null;
+  let alarmTriggered = false;
+  let soundEnabled = true;
+
+  /* ==================== DOM REFERENCES ==================== */
+  const appShell = document.getElementById('appShell');
+  const settingsPanel = document.getElementById('settingsPanel');
+
+  const minDecBtn = document.getElementById('minDecBtn');
+  const minIncBtn = document.getElementById('minIncBtn');
+  const minutesInput = document.getElementById('minutesInput');
+
+  const secDecBtn = document.getElementById('secDecBtn');
+  const secIncBtn = document.getElementById('secIncBtn');
+  const secondsInput = document.getElementById('secondsInput');
+
+  const selectedTimeDisplay = document.getElementById('selectedTimeDisplay');
+
+  const startBtn = document.getElementById('startBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  const soundToggleBtn = document.getElementById('soundToggleBtn');
+  const soundIcon = document.getElementById('soundIcon');
+  const soundLabel = document.getElementById('soundLabel');
+
+  const statePillIcon = document.getElementById('statePillIcon');
+  const statePillText = document.getElementById('statePillText');
+  const countdownDisplay = document.getElementById('countdownDisplay');
+  const progressFill = document.getElementById('progressFill');
+
+  /* ==================== WEB AUDIO API SFX ENGINE (70% VOLUME) ==================== */
+  let audioCtx = null;
+  let masterGainNode = null;
+  let activeAlarmOscillators = [];
+  let alarmRepeatTimeoutId = null;
+
+  function ensureAudioReady() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+        masterGainNode = audioCtx.createGain();
+        masterGainNode.gain.setValueAtTime(soundEnabled ? SFX_VOLUME : 0, audioCtx.currentTime);
+        masterGainNode.connect(audioCtx.destination);
+      }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    if (audioCtx && masterGainNode) {
+      masterGainNode.gain.setValueAtTime(soundEnabled ? SFX_VOLUME : 0, audioCtx.currentTime);
+    }
+  }
+
+  function unlockAudioOnGesture() {
+    ensureAudioReady();
+  }
+  document.addEventListener('pointerdown', unlockAudioOnGesture, { once: true });
+  document.addEventListener('keydown', unlockAudioOnGesture, { once: true });
+
+  function playTone(freq, type, duration, startOffset = 0, gainLevel = 0.24, slideToFreq = null) {
+    if (!soundEnabled) return;
+    ensureAudioReady();
+    if (!audioCtx || !masterGainNode) return;
+
+    const now = audioCtx.currentTime + startOffset;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideToFreq !== null) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideToFreq), now + duration);
+    }
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(gainLevel, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(masterGainNode);
+
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function stopAlarmAudio() {
+    if (alarmRepeatTimeoutId) {
+      clearTimeout(alarmRepeatTimeoutId);
+      alarmRepeatTimeoutId = null;
+    }
+    for (const osc of activeAlarmOscillators) {
+      try {
+        osc.stop();
+        osc.disconnect();
+      } catch (_) {}
+    }
+    activeAlarmOscillators = [];
+  }
+
+  const SFX = {
+    buttonClick() {
+      playTone(540, 'triangle', 0.08, 0, 0.22, 700);
+    },
+    startRoar() {
+      // Energetic Dino roar + rising chime
+      playTone(135, 'sawtooth', 0.24, 0, 0.28, 72);
+      playTone(392.0, 'triangle', 0.14, 0.05, 0.24);
+      playTone(523.25, 'triangle', 0.16, 0.13, 0.26);
+      playTone(659.25, 'triangle', 0.22, 0.21, 0.28);
+    },
+    pauseFreeze() {
+      // Descending crystalline freeze tone
+      playTone(660, 'sine', 0.11, 0, 0.22, 495);
+      playTone(440, 'sine', 0.14, 0.09, 0.20, 330);
+    },
+    resetClock() {
+      const notes = [659.25, 587.33, 523.25, 392.0];
+      notes.forEach((f, i) => {
+        playTone(f, 'triangle', 0.09, i * 0.05, 0.20, f * 0.94);
+      });
+    },
+    tick(secRemaining) {
+      // Subtle wooden/dino-step metronome tick every second while running
+      if (secRemaining <= 5 && secRemaining > 0) {
+        // Urgent high tick during final 5 seconds
+        playTone(880, 'triangle', 0.08, 0, 0.30, 1046.5);
+      } else if (secRemaining <= 10 && secRemaining > 0) {
+        playTone(660, 'triangle', 0.07, 0, 0.24, 740);
+      } else {
+        const isEven = secRemaining % 2 === 0;
+        playTone(isEven ? 480 : 410, 'sine', 0.055, 0, 0.17);
+      }
+    },
+    warnInvalid() {
+      playTone(240, 'sawtooth', 0.15, 0, 0.22, 190);
+    },
+    triggerTimesUpAlarm() {
+      stopAlarmAudio();
+      if (!soundEnabled) return;
+      ensureAudioReady();
+      if (!audioCtx || !masterGainNode) return;
+
+      // Play a distinctive 3-burst Dino Time-Up fanfare/alarm at 70% master volume
+      const playAlarmBurst = (burstIndex) => {
+        if (!soundEnabled || timerState !== 'timesup') return;
+        ensureAudioReady();
+        if (!audioCtx || !masterGainNode) return;
+
+        const baseOffset = 0;
+        // Dino roar bass stomp + bright celebratory alarm melody
+        const sequence = [
+          { f: 130.81, type: 'sawtooth', dur: 0.24, off: 0.00, g: 0.30, slide: 75 },
+          { f: 523.25, type: 'triangle', dur: 0.16, off: 0.04, g: 0.34, slide: null },
+          { f: 659.25, type: 'triangle', dur: 0.16, off: 0.18, g: 0.34, slide: null },
+          { f: 783.99, type: 'triangle', dur: 0.18, off: 0.32, g: 0.36, slide: null },
+          { f: 1046.5, type: 'triangle', dur: 0.36, off: 0.48, g: 0.38, slide: null }
+        ];
+
+        const now = audioCtx.currentTime + baseOffset;
+        sequence.forEach((item) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = item.type;
+          osc.frequency.setValueAtTime(item.f, now + item.off);
+          if (item.slide) {
+            osc.frequency.exponentialRampToValueAtTime(item.slide, now + item.off + item.dur);
+          }
+          gain.gain.setValueAtTime(0.001, now + item.off);
+          gain.gain.linearRampToValueAtTime(item.g, now + item.off + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + item.off + item.dur);
+
+          osc.connect(gain);
+          gain.connect(masterGainNode);
+
+          activeAlarmOscillators.push(osc);
+          osc.onended = () => {
+            activeAlarmOscillators = activeAlarmOscillators.filter((o) => o !== osc);
+          };
+          osc.start(now + item.off);
+          osc.stop(now + item.off + item.dur + 0.03);
+        });
+
+        if (burstIndex < 2) {
+          alarmRepeatTimeoutId = setTimeout(() => playAlarmBurst(burstIndex + 1), 1050);
+        }
+      };
+
+      playAlarmBurst(0);
+    }
+  };
+
+  /* ==================== CONFETTI CELEBRATION ==================== */
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const cCtx = confettiCanvas.getContext('2d');
+  let confettiParticles = [];
+  let confettiAnimId = null;
+
+  function resizeConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeConfetti);
+  resizeConfetti();
+
+  function launchConfetti(count = 95) {
+    const colors = ['#ffd43b', '#ff6b6b', '#51cf66', '#339af0', '#ff922b', '#9775fa'];
+    confettiParticles = [];
+    for (let i = 0; i < count; i++) {
+      confettiParticles.push({
+        x: window.innerWidth * (0.2 + Math.random() * 0.6),
+        y: window.innerHeight * 0.42,
+        vx: (Math.random() - 0.5) * 18,
+        vy: -Math.random() * 15 - 4,
+        size: Math.random() * 10 + 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 13,
+        gravity: 0.34 + Math.random() * 0.14,
+        alpha: 1
+      });
+    }
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    animateConfetti();
+  }
+
+  function animateConfetti() {
+    cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    let alive = false;
+    for (const p of confettiParticles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.rotation += p.vRot;
+      if (p.y > confettiCanvas.height + 24) p.alpha = 0;
+      if (p.alpha > 0) {
+        alive = true;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      }
+    }
+    if (alive) {
+      confettiAnimId = requestAnimationFrame(animateConfetti);
+    } else {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+  }
+
+  /* ==================== FORMATTING & VALIDATION HELPERS ==================== */
+  function formatMMSS(totalSec) {
+    const clamped = Math.max(0, Math.floor(totalSec));
+    const mins = Math.floor(clamped / 60);
+    const secs = clamped % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  function sanitizeWholeNumber(raw, fallback, minVal, maxVal) {
+    const cleaned = String(raw).replace(/[^0-9]/g, '');
+    if (cleaned === '') return fallback;
+    const parsed = parseInt(cleaned, 10);
+    if (isNaN(parsed) || parsed < minVal) return minVal;
+    return Math.min(parsed, maxVal);
+  }
+
+  function getSelectedTotalSeconds() {
+    return setMinutes * 60 + setSeconds;
+  }
+
+  /* ==================== UI SYNCHRONIZATION ==================== */
+  function syncDisplayAndControls() {
+    const isRunning = timerState === 'running';
+    const isPaused = timerState === 'paused';
+    const isTimesUp = timerState === 'timesup';
+    const isReady = timerState === 'ready';
+
+    // Update appShell state classes
+    appShell.classList.remove('state-ready', 'state-running', 'state-paused', 'state-timesup', 'state-warning-low');
+    appShell.classList.add(`state-${timerState}`);
+    if ((isRunning || isPaused) && remainingSeconds > 0 && remainingSeconds <= 10) {
+      appShell.classList.add('state-warning-low');
+    }
+
+    // Lock time controls while running; allow adjustments when ready, paused, or time's up
+    settingsPanel.classList.toggle('locked', isRunning);
+    minutesInput.value = setMinutes;
+    secondsInput.value = setSeconds;
+
+    minDecBtn.disabled = isRunning || setMinutes <= 0;
+    minIncBtn.disabled = isRunning || setMinutes >= MAX_MINUTES;
+    minutesInput.disabled = isRunning;
+
+    secDecBtn.disabled = isRunning || setSeconds <= 0;
+    secIncBtn.disabled = isRunning || setSeconds >= 59;
+    secondsInput.disabled = isRunning;
+
+    const configuredTotal = getSelectedTotalSeconds();
+    selectedTimeDisplay.textContent = formatMMSS(configuredTotal);
+
+    // Update action buttons
+    const canStart = !isRunning && !isTimesUp && (isPaused ? remainingSeconds > 0 : configuredTotal > 0);
+    startBtn.disabled = !canStart;
+    pauseBtn.disabled = !isRunning;
+
+    // Update central countdown readout
+    countdownDisplay.textContent = formatMMSS(remainingSeconds);
+
+    // Update state indicator badge inside timer frame
+    if (isReady) {
+      statePillIcon.textContent = '🦕';
+      statePillText.textContent = configuredTotal > 0 ? 'READY TO ROAR!' : 'SET TIME ABOVE 00:00';
+    } else if (isRunning) {
+      statePillIcon.textContent = '🔥';
+      statePillText.textContent = 'DINO RACE IN PROGRESS!';
+    } else if (isPaused) {
+      statePillIcon.textContent = '⏸️';
+      statePillText.textContent = 'PAUSED — TIME FROZEN';
+    } else if (isTimesUp) {
+      statePillIcon.textContent = '🚨';
+      statePillText.textContent = "TIME'S UP!";
+    }
+
+    // Update progress bar
+    if (isTimesUp || totalDurationSeconds <= 0) {
+      progressFill.style.width = '0%';
+    } else {
+      const pct = Math.max(0, Math.min(100, (remainingSeconds / totalDurationSeconds) * 100));
+      progressFill.style.width = `${pct}%`;
+    }
+  }
+
+  /* ==================== TIME SETTINGS HANDLERS ==================== */
+  function applyNewTimeSetting(newMin, newSec) {
+    if (timerState === 'running') return;
+
+    setMinutes = sanitizeWholeNumber(newMin, setMinutes, 0, MAX_MINUTES);
+    setSeconds = sanitizeWholeNumber(newSec, setSeconds, 0, 59);
+
+    stopAlarmAudio();
+    alarmTriggered = false;
+    timerState = 'ready';
+    totalDurationSeconds = getSelectedTotalSeconds();
+    remainingSeconds = totalDurationSeconds;
+
+    syncDisplayAndControls();
+  }
+
+  minDecBtn.addEventListener('click', () => {
+    if (timerState === 'running' || setMinutes <= 0) return;
+    SFX.buttonClick();
+    applyNewTimeSetting(setMinutes - 1, setSeconds);
+  });
+
+  minIncBtn.addEventListener('click', () => {
+    if (timerState === 'running' || setMinutes >= MAX_MINUTES) return;
+    SFX.buttonClick();
+    applyNewTimeSetting(setMinutes + 1, setSeconds);
+  });
+
+  secDecBtn.addEventListener('click', () => {
+    if (timerState === 'running' || setSeconds <= 0) return;
+    SFX.buttonClick();
+    applyNewTimeSetting(setMinutes, setSeconds - 1);
+  });
+
+  secIncBtn.addEventListener('click', () => {
+    if (timerState === 'running' || setSeconds >= 59) return;
+    SFX.buttonClick();
+    applyNewTimeSetting(setMinutes, setSeconds + 1);
+  });
+
+  minutesInput.addEventListener('input', () => {
+    minutesInput.value = minutesInput.value.replace(/[^0-9]/g, '');
+  });
+
+  minutesInput.addEventListener('change', () => {
+    applyNewTimeSetting(minutesInput.value, setSeconds);
+  });
+
+  minutesInput.addEventListener('blur', () => {
+    applyNewTimeSetting(minutesInput.value, setSeconds);
+  });
+
+  minutesInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') minutesInput.blur();
+  });
+
+  secondsInput.addEventListener('input', () => {
+    secondsInput.value = secondsInput.value.replace(/[^0-9]/g, '');
+  });
+
+  secondsInput.addEventListener('change', () => {
+    applyNewTimeSetting(setMinutes, secondsInput.value);
+  });
+
+  secondsInput.addEventListener('blur', () => {
+    applyNewTimeSetting(setMinutes, secondsInput.value);
+  });
+
+  secondsInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') secondsInput.blur();
+  });
+
+  /* ==================== COUNTDOWN ENGINE ==================== */
+  function clearCountdownLoop() {
+    if (countdownIntervalId !== null) {
+      clearInterval(countdownIntervalId);
+      countdownIntervalId = null;
+    }
+  }
+
+  function handleTimesUp() {
+    clearCountdownLoop();
+    remainingSeconds = 0;
+    timerState = 'timesup';
+    syncDisplayAndControls();
+
+    if (!alarmTriggered) {
+      alarmTriggered = true;
+      SFX.triggerTimesUpAlarm();
+      launchConfetti(100);
+    }
+  }
+
+  function startOrResumeTimer() {
+    // Prevent duplicate loops if already running
+    if (timerState === 'running' || countdownIntervalId !== null) return;
+
+    // Do not allow starting at 00:00
+    if (timerState === 'ready') {
+      const selectedTotal = getSelectedTotalSeconds();
+      if (selectedTotal <= 0) {
+        SFX.warnInvalid();
+        statePillIcon.textContent = '⚠️';
+        statePillText.textContent = 'SET AT LEAST 1 SECOND TO START!';
+        return;
+      }
+      totalDurationSeconds = selectedTotal;
+      remainingSeconds = selectedTotal;
+    } else if (timerState === 'paused') {
+      if (remainingSeconds <= 0) {
+        SFX.warnInvalid();
+        return;
+      }
+    } else {
+      return;
+    }
+
+    stopAlarmAudio();
+    alarmTriggered = false;
+    timerState = 'running';
+    SFX.startRoar();
+    syncDisplayAndControls();
+
+    // Wall-clock anchored countdown for drift-free accuracy
+    endTimestampMs = Date.now() + remainingSeconds * 1000;
+    let lastTickedSecond = remainingSeconds;
+
+    countdownIntervalId = setInterval(() => {
+      if (timerState !== 'running') {
+        clearCountdownLoop();
+        return;
+      }
+
+      const msLeft = endTimestampMs - Date.now();
+      const nextRemaining = Math.max(0, Math.ceil(msLeft / 1000));
+
+      if (nextRemaining !== lastTickedSecond) {
+        lastTickedSecond = nextRemaining;
+        remainingSeconds = nextRemaining;
+
+        if (remainingSeconds <= 0) {
+          handleTimesUp();
+          return;
+        } else {
+          SFX.tick(remainingSeconds);
+          syncDisplayAndControls();
+        }
+      }
+    }, 100);
+  }
+
+  function pauseTimer() {
+    if (timerState !== 'running') return;
+
+    // Capture exact remaining whole seconds at pause
+    const msLeft = Math.max(0, endTimestampMs - Date.now());
+    remainingSeconds = Math.max(1, Math.ceil(msLeft / 1000));
+
+    clearCountdownLoop();
+    timerState = 'paused';
+    SFX.pauseFreeze();
+    syncDisplayAndControls();
+  }
+
+  function resetTimer() {
+    clearCountdownLoop();
+    stopAlarmAudio();
+    alarmTriggered = false;
+
+    // Sanitize current inputs in case user edited before resetting
+    setMinutes = sanitizeWholeNumber(minutesInput.value, setMinutes, 0, MAX_MINUTES);
+    setSeconds = sanitizeWholeNumber(secondsInput.value, setSeconds, 0, 59);
+
+    timerState = 'ready';
+    totalDurationSeconds = getSelectedTotalSeconds();
+    remainingSeconds = totalDurationSeconds;
+
+    SFX.resetClock();
+    syncDisplayAndControls();
+  }
+
+  startBtn.addEventListener('click', startOrResumeTimer);
+  pauseBtn.addEventListener('click', pauseTimer);
+  resetBtn.addEventListener('click', resetTimer);
+
+  /* ==================== SOUND ON / OFF CONTROL ==================== */
+  soundToggleBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundToggleBtn.classList.toggle('muted', !soundEnabled);
+    soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+    soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+    soundLabel.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF';
+
+    if (!soundEnabled) {
+      stopAlarmAudio();
+      if (audioCtx && masterGainNode) {
+        masterGainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+      }
+    } else {
+      ensureAudioReady();
+      SFX.buttonClick();
+    }
+  });
+
+  /* ==================== INITIALIZE ==================== */
+  syncDisplayAndControls();
+})();
+</script>
+</body>
+</html>
